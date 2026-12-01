@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prathamesh Ravindra Konda | Mechanical Engineer Portfolio</title>
-  <meta name="description" content="Mechanical Engineering portfolio of Prathamesh Ravindra Konda — CAD, FEA, CFD, Additive Manufacturing, and IoT Automation." />
+  <title>Prathamesh Ravindra Konda | Mechanical Engineer</title>
+  <meta name="description" content="Mechanical Engineering Portfolio of Prathamesh Ravindra Konda — SolidWorks CAD, ANSYS FEA, SimScale CFD, Additive Manufacturing & IoT." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,34 +12,36 @@
 
   <style>
     :root {
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --surface: #111a2e;
+      --surface-soft: #17223a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(59, 130, 246, 0.45);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #06b6d4;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --grid: rgba(148, 163, 184, 0.05);
+      --shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.7);
+      --radius: 16px;
+    }
+
+    [data-theme="light"] {
       --bg: #f8fafc;
-      --bg-alt: #ffffff;
+      --bg-elevated: #ffffff;
       --surface: #ffffff;
-      --surface-muted: #f1f5f9;
-      --border: #e2e8f0;
+      --surface-soft: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(37, 99, 235, 0.45);
       --text: #0f172a;
       --text-muted: #475569;
       --accent: #2563eb;
-      --accent-hover: #1d4ed8;
+      --accent-2: #0891b2;
       --accent-soft: rgba(37, 99, 235, 0.1);
-      --grid-color: rgba(15, 23, 42, 0.04);
-      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
-      --radius: 14px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-alt: #0f172a;
-      --surface: #131c31;
-      --surface-muted: #1e293b;
-      --border: #263449;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --grid-color: rgba(148, 163, 184, 0.06);
-      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --grid: rgba(15, 23, 42, 0.04);
+      --shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,11 +51,14 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       background-image:
-        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-      background-size: 36px 36px;
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.09), transparent 34%),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -61,18 +66,19 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navigation */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
@@ -80,29 +86,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 72px;
       gap: 16px;
     }
 
     .brand {
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
-    .brand span {
-      color: var(--accent);
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
       list-style: none;
     }
 
@@ -114,7 +124,7 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--text); }
 
     .nav-actions {
       display: flex;
@@ -122,43 +132,7 @@
       gap: 10px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .theme-toggle {
+    .icon-btn {
       width: 40px;
       height: 40px;
       border-radius: 10px;
@@ -169,42 +143,121 @@
       display: grid;
       place-items: center;
       font-size: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn { display: none; }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(59, 130, 246, 0.55);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      transform: translateY(-1px);
     }
 
     /* Hero */
-    .hero {
-      padding: 72px 0 56px;
-    }
+    .hero { padding: 76px 0 64px; }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
+      grid-template-columns: 1.3fr 0.85fr;
       gap: 48px;
       align-items: center;
     }
 
-    .badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
       color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      font-size: clamp(2.15rem, 4.3vw, 3.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--text-muted);
       max-width: 600px;
       margin-bottom: 28px;
@@ -214,10 +267,10 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
-    .stats-row {
+    .metrics-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
@@ -225,86 +278,102 @@
       border-top: 1px solid var(--border);
     }
 
-    .stat-card strong {
+    .metric strong {
       display: block;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       color: var(--text);
     }
 
-    .stat-card span {
-      font-size: 0.82rem;
+    .metric span {
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    .profile-frame {
-      position: relative;
+    /* Profile Card */
+    .profile-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
+      border-radius: 22px;
+      padding: 16px;
       box-shadow: var(--shadow);
-      max-width: 360px;
+      max-width: 365px;
       margin-left: auto;
+      position: relative;
     }
 
-    .profile-frame img {
+    .profile-img-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--surface-soft), var(--bg-elevated));
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: 14px;
       display: block;
     }
 
-    .profile-meta {
+    .img-fallback {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .profile-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 0 4px;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    /* Sections */
-    section { padding: 64px 0; }
+    /* Section Styling */
+    section { padding: 68px 0; }
 
-    .section-header {
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
-    .section-kicker {
-      font-size: 0.78rem;
+    .kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .section-header h2 {
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      letter-spacing: -0.02em;
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      letter-spacing: -0.025em;
     }
 
-    /* Filter Pills */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -318,46 +387,50 @@
     }
 
     /* Project Cards */
-    .projects-stack {
+    .projects-list {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 30px;
     }
 
     .project-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 30px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 30px;
       align-items: start;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
+    .project-card:hover { border-color: var(--border-strong); }
     .project-card.hidden { display: none; }
 
     .project-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
+      color: var(--accent-2);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.28);
       padding: 4px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .project-card h3 {
-      font-size: 1.38rem;
-      line-height: 1.25;
-      margin-bottom: 10px;
+      font-size: 1.42rem;
+      line-height: 1.24;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
     }
 
-    .project-summary {
+    .project-desc {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 18px;
     }
 
@@ -369,10 +442,10 @@
     }
 
     .kpi {
-      background: var(--surface-muted);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
     }
 
     .kpi strong {
@@ -386,752 +459,44 @@
       color: var(--text-muted);
     }
 
-    .bullet-list {
+    .highlights {
       margin: 0 0 20px 18px;
       color: var(--text-muted);
       font-size: 0.9rem;
     }
 
-    .bullet-list li { margin-bottom: 6px; }
+    .highlights li { margin-bottom: 7px; }
+    .highlights strong { color: var(--text); }
 
-    .tool-pills {
+    .pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface-muted);
+      background: var(--surface-soft);
       color: var(--text);
       font-weight: 500;
     }
 
-    .project-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Project Visual Panel */
-    .visual-box {
-      background: var(--surface-muted);
+    /* Visual & Chart Panels */
+    .visual-panel {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 16px;
     }
 
-    .visual-main {
+    .visual-stage {
       width: 100%;
       aspect-ratio: 16 / 11;
-      object-fit: contain;
       background: #ffffff;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: zoom-in;
-      display: block;
-    }
-
-    .visual-thumbs {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .thumb-btn {
-      padding: 5px 10px;
-      font-size: 0.76rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .thumb-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .data-panel {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .data-panel h4 {
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-    }
-
-    .data-table th,
-    .data-table td {
-      text-align: left;
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .data-table th {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .skill-card h3 {
-      font-size: 1rem;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .skill-card ul {
-      list-style: none;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .skill-card li {
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .skill-card li:last-child { border-bottom: none; }
-
-    /* Credentials Grid */
-    .cred-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .cred-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .cred-card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-    }
-
-    .cred-meta {
-      font-size: 0.82rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .cred-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    /* Contact */
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px;
-      box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    .contact-box h2 { font-size: 1.65rem; margin-bottom: 8px; }
-    .contact-box p { color: var(--text-muted); max-width: 520px; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 24px;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 86vh;
-      border-radius: 10px;
-      background: #ffffff;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      background: #ffffff;
-      color: #0f172a;
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .project-card,
-      .cred-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .profile-frame { margin: 0 auto; }
-      .nav-links { display: none; }
-    }
-
-    @media (max-width: 560px) {
-      .skills-grid,
-      .kpi-grid,
-      .stats-row { grid-template-columns: 1fr; }
-      .project-card { padding: 20px; }
-      .contact-box { padding: 24px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Header -->
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">PRATHAMESH<span>.KONDA</span></a>
-      <ul class="nav-links">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#credentials">Education &amp; Certs</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
-        <a href="assets/docs/Prathamesh_Konda_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Resume PDF</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="badge mono">MECHANICAL ENGINEER • CAD / FEA / CFD / ADDITIVE MFG</div>
-          <h1>Designing &amp; validating mechanical systems from CAD to physical testing.</h1>
-          <p>
-            Mechanical Engineering graduate from Pune Vidyarthi Griha's College of Engineering and Technology (PVG's COET), Pune. I bridge 3D CAD modeling, ANSYS &amp; SimScale simulation, ASTM-standardized testing, and ESP-32 mechatronics to build reliable hardware.
-          </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Explore Case Studies</a>
-            <a href="mailto:kondaprathamesh@gmail.com" class="btn btn-outline">Email Me</a>
-            <a href="https://github.com/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
-          </div>
-          <div class="stats-row">
-            <div class="stat-card">
-              <strong class="mono">ISO 17025</strong>
-              <span>Lab-Validated Research</span>
-            </div>
-            <div class="stat-card">
-              <strong class="mono">100% Score</strong>
-              <span>SolidWorks Top Performer</span>
-            </div>
-            <div class="stat-card">
-              <strong class="mono">ANSYS + CFD</strong>
-              <span>FEA &amp; SimScale Turbomachinery</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="profile-frame">
-          <img src="assets/images/profile.png" alt="Prathamesh Ravindra Konda" />
-          <div class="profile-meta mono">
-            <span>PUNE, INDIA</span>
-            <span>B.E. MECHANICAL</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker mono">01 // ENGINEERING CASE STUDIES</div>
-            <h2>Selected Technical Projects</h2>
-          </div>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="research">Research &amp; FEA</button>
-            <button class="filter-btn" data-filter="cad">CAD &amp; Drawings</button>
-            <button class="filter-btn" data-filter="cfd">CFD Simulation</button>
-          </div>
-        </div>
-
-        <div class="projects-stack">
-
-          <!-- Project 1: Flagship Capstone -->
-          <article class="project-card" data-category="research">
-            <div>
-              <span class="project-tag mono">FINAL YEAR CAPSTONE • CORRESPONDING AUTHOR</span>
-              <h3>Automated Dichroic Window System Using FDM 3D Printing &amp; IoT Control</h3>
-              <p class="project-summary">
-                Designed, simulated, fabricated, and physically validated a smart shading system combining a novel 4D "sandwich printing" fabric-embedding process with ESP-32 IoT automation and systematic FDM material characterization.
-              </p>
-
-              <div class="kpi-grid">
-                <div class="kpi">
-                  <strong class="mono">+40.5% / +67%</strong>
-                  <span>PLA vs. ABS Simulated Tensile / Flexural Peak Stress</span>
-                </div>
-                <div class="kpi">
-                  <strong class="mono">44% Influence</strong>
-                  <span>Layer Height Dominance (0.1 mm = +43.9% Flexural)</span>
-                </div>
-                <div class="kpi">
-                  <strong class="mono">0.45x – 0.60x</strong>
-                  <span>Empirical FEA-to-FDM Knock-Down Factors</span>
-                </div>
-                <div class="kpi">
-                  <strong class="mono">180 ± 30 ms</strong>
-                  <span>ESP-32 IoT Response (98% Success, 500 mm Travel)</span>
-                </div>
-              </div>
-
-              <ul class="bullet-list">
-                <li><strong>Iterative CAD &amp; 4D Sandwich Printing:</strong> Refined 3 SolidWorks iterations (±0.25 mm mounting slots) and embedded pre-tensioned fabric at 50% print height to achieve repeatable curvature (±3% over 100 cycles) without extra actuators.</li>
-                <li><strong>ISO/IEC 17025 Physical Validation:</strong> Tested 6 ASTM D638 tensile and 18 ASTM D790 flexural MWCNT-ABS specimens on an Instron 5969 at Dutech Laboratory; proved infill plateaus past 60% (+1.7% gain to 90%), saving up to 33% print time/material.</li>
-                <li><strong>Sustainability:</strong> Bio-based PLA delivered superior structural performance with ~50% lower embodied carbon (~3.75 vs. ~7.5 kg CO₂e per window unit).</li>
-              </ul>
-
-              <div class="tool-pills mono">
-                <span class="pill">SolidWorks</span>
-                <span class="pill">ANSYS Explicit Dynamics</span>
-                <span class="pill">FDM / DOE</span>
-                <span class="pill">ASTM D638 &amp; D790</span>
-                <span class="pill">ESP-32 / L298N</span>
-              </div>
-
-              <div class="project-actions">
-                <a href="assets/docs/Research_Paper.pdf" class="btn btn-primary" target="_blank" rel="noopener">Read Full Manuscript (PDF)</a>
-              </div>
-            </div>
-
-            <div class="data-panel">
-              <h4 class="mono">Simulation vs. ISO Lab Results Summary</h4>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Material / Test</th>
-                    <th>Simulated</th>
-                    <th>Physical (FDM)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>PLA Tensile (D638)</td>
-                    <td class="mono">58.6 MPa</td>
-                    <td class="mono">Validated Frame</td>
-                  </tr>
-                  <tr>
-                    <td>ABS Tensile (D638)</td>
-                    <td class="mono">41.7 MPa</td>
-                    <td class="mono">—</td>
-                  </tr>
-                  <tr>
-                    <td>1% MWCNT-ABS Tensile</td>
-                    <td class="mono">—</td>
-                    <td class="mono">20.49 ± 0.82 MPa</td>
-                  </tr>
-                  <tr>
-                    <td>PLA Flexural (D790)</td>
-                    <td class="mono">84.3 MPa</td>
-                    <td class="mono">&lt;0.21 mm Defl.</td>
-                  </tr>
-                  <tr>
-                    <td>ABS Flexural (D790)</td>
-                    <td class="mono">50.5 MPa</td>
-                    <td class="mono">—</td>
-                  </tr>
-                  <tr>
-                    <td>1% MWCNT-ABS Flexural</td>
-                    <td class="mono">—</td>
-                    <td class="mono">41.35 MPa (49.92 Max)</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 12px;">
-                Co-authors: Ayush R. Patil, Aditya M. Kulkarni • PVG's COET, Pune • Tested at Dutech Laboratory India Pvt. Ltd.
-              </p>
-            </div>
-          </article>
-
-          <!-- Project 2: SolidWorks Air Piston-Cylinder -->
-          <article class="project-card" data-category="cad">
-            <div>
-              <span class="project-tag mono">MECHANICAL CAD &amp; DRAFTING • TOP PERFORMER</span>
-              <h3>Oscillating Air Piston-Cylinder Assembly &amp; 14-Sheet Drawing Package</h3>
-              <p class="project-summary">
-                Full 3D parametric modeling, kinematic assembly mating, Center of Mass analysis, and complete manufacturing drawing package for an 11-component oscillating air piston-cylinder mechanism in SolidWorks.
-              </p>
-
-              <div class="kpi-grid">
-                <div class="kpi">
-                  <strong class="mono">11 Parts</strong>
-                  <span>Complete Parametric BOM &amp; Exploded Assembly</span>
-                </div>
-                <div class="kpi">
-                  <strong class="mono">14 Sheets</strong>
-                  <span>Multi-View Orthographics, Details A–C &amp; Sec. D-D</span>
-                </div>
-              </div>
-
-              <ul class="bullet-list">
-                <li><strong>Manufacturing Documentation:</strong> Created imperial-unit detail drawings for every component (Base, Connecting Bolt, Shaft Wheel, Small/Big Bars, Cylinder, Main Body, Holder, Piston, Fly Wheel, Bolt) with balloon callouts.</li>
-                <li><strong>Assembly Verification:</strong> Defined coordinate system (X, Y, Z), verified critical clearances (0.070" and 0.050"), and documented the 7° cylinder tilt arrangement on Sheet 14 for Center of Mass validation.</li>
-              </ul>
-
-              <div class="tool-pills mono">
-                <span class="pill">SolidWorks 3D CAD</span>
-                <span class="pill">Engineering Drawings</span>
-                <span class="pill">BOM &amp; Exploded Views</span>
-                <span class="pill">Center of Mass Analysis</span>
-              </div>
-
-              <div class="project-actions">
-                <a href="assets/docs/SolidWorks_Project_Drawings.pdf" class="btn btn-primary" target="_blank" rel="noopener">View 14-Sheet Drawings (PDF)</a>
-                <a href="assets/cad/Air-Piston-Cylinder-CAD.zip" class="btn btn-outline" download>Download CAD Files (.ZIP)</a>
-              </div>
-            </div>
-
-            <div class="visual-box">
-              <img
-                src="assets/images/piston-assembly-1.jpg"
-                alt="SolidWorks Air Piston-Cylinder Isometric Assembly"
-                class="visual-main"
-                id="pistonMainImg"
-                data-lightbox
-              />
-              <div class="visual-thumbs">
-                <button class="thumb-btn active" data-target="pistonMainImg" data-src="assets/images/piston-assembly-1.jpg">Isometric Render 1</button>
-                <button class="thumb-btn" data-target="pistonMainImg" data-src="assets/images/piston-assembly-2.jpg">Isometric Render 2</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Centrifugal Pump CFD -->
-          <article class="project-card" data-category="cfd">
-            <div>
-              <span class="project-tag mono">COMPUTATIONAL FLUID DYNAMICS • SIMSCALE</span>
-              <h3>Incompressible CFD Simulation Through a Centrifugal Pump</h3>
-              <p class="project-summary">
-                Set up and meshed a 3D incompressible steady-state CFD simulation of water flow through a centrifugal pump using a Multiple Reference Frame (MRF) rotating zone in SimScale.
-              </p>
-
-              <div class="kpi-grid">
-                <div class="kpi">
-                  <strong class="mono">MRF Zone</strong>
-                  <span>Rotating Impeller Domain Modeling</span>
-                </div>
-                <div class="kpi">
-                  <strong class="mono">56 Wall Faces</strong>
-                  <span>Inflated Boundary Layers + Local Refinement</span>
-                </div>
-              </div>
-
-              <ul class="bullet-list">
-                <li><strong>Physics &amp; Boundary Setup:</strong> Configured incompressible water flow with Velocity Inlet, Pressure Outlet, and 56 no-slip wall faces across the volute casing and suction/discharge pipes.</li>
-                <li><strong>Mesh Strategy:</strong> Built volumetric CFD mesh (Mesh 3) combining boundary layer inflation on walls with local element size refinement around the impeller, verified via cross-sectional mesh clipping.</li>
-              </ul>
-
-              <div class="tool-pills mono">
-                <span class="pill">SimScale CFD</span>
-                <span class="pill">MRF Rotating Zone</span>
-                <span class="pill">Boundary Layer Inflation</span>
-                <span class="pill">Turbomachinery</span>
-              </div>
-
-              <div class="project-actions">
-                <a href="https://www.simscale.com/workbench/?pid=1527051713823831085" class="btn btn-primary" target="_blank" rel="noopener">Open Live SimScale Project</a>
-                <a href="https://coursera.org/verify/X23AMEI9P8RY" class="btn btn-outline" target="_blank" rel="noopener">Verify Certificate</a>
-              </div>
-            </div>
-
-            <div class="visual-box">
-              <img
-                src="assets/images/pump-mesh.jpg"
-                alt="Centrifugal Pump CFD Volumetric Mesh Clip in SimScale"
-                class="visual-main"
-                id="pumpMainImg"
-                data-lightbox
-              />
-              <div class="visual-thumbs">
-                <button class="thumb-btn active" data-target="pumpMainImg" data-src="assets/images/pump-mesh.jpg">Volumetric Mesh Clip</button>
-                <button class="thumb-btn" data-target="pumpMainImg" data-src="assets/images/pump-setup.jpg">Workbench Setup</button>
-                <button class="thumb-btn" data-target="pumpMainImg" data-src="assets/images/pump-geometry.jpg">Boundary Conditions</button>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker mono">02 // TECHNICAL CAPABILITIES</div>
-            <h2>Engineering Stack</h2>
-          </div>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>CAD &amp; Product Design</h3>
-            <ul>
-              <li>SolidWorks (Parts, Assemblies, Drawings)</li>
-              <li>GD&amp;T &amp; Tolerance Stack-ups</li>
-              <li>Exploded Views &amp; BOM Documentation</li>
-              <li>DFM / Design for Additive Mfg</li>
-            </ul>
-          </div>
-          <div class="skill-card">
-            <h3>FEA &amp; CFD Simulation</h3>
-            <ul>
-              <li>ANSYS Workbench (Explicit Dynamics)</li>
-              <li>SimScale Cloud CFD (MRF Zones)</li>
-              <li>Mesh Refinement &amp; Inflation Layers</li>
-              <li>Simulation-to-Test Correlation</li>
-            </ul>
-          </div>
-          <div class="skill-card">
-            <h3>Manufacturing &amp; Testing</h3>
-            <ul>
-              <li>FDM 3D Printing &amp; DOE Optimization</li>
-              <li>4D Sandwich Fabric-Embedding</li>
-              <li>ASTM D638 Tensile &amp; D790 Flexural</li>
-              <li>PLA, ABS &amp; MWCNT Composites</li>
-            </ul>
-          </div>
-          <div class="skill-card">
-            <h3>Mechatronics &amp; IoT</h3>
-            <ul>
-              <li>ESP-32 Microcontroller (Arduino IDE)</li>
-              <li>L298N H-Bridge &amp; DC/Stepper Control</li>
-              <li>PWM Speed &amp; Position Control</li>
-              <li>HTTP Web-Server Interfaces</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Certifications -->
-    <section id="credentials">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker mono">03 // BACKGROUND</div>
-            <h2>Education &amp; Verified Credentials</h2>
-          </div>
-        </div>
-
-        <div class="cred-grid">
-          <div class="cred-card">
-            <div class="cred-meta mono">EDUCATION • PUNE, INDIA</div>
-            <h3>B.E. in Mechanical Engineering</h3>
-            <p>
-              Pune Vidyarthi Griha's College of Engineering and Technology (PVG's COET). Focused on mechanical design, finite element analysis, additive manufacturing process optimization, and smart electromechanical systems.
-            </p>
-          </div>
-
-          <div class="cred-card">
-            <div class="cred-meta mono">CERTIFICATION • AUG 28, 2024</div>
-            <h3>CFD Simulation Through a Centrifugal Pump</h3>
-            <p>
-              Authorized by Coursera Project Network (Instructor: Jousef Murad). Covered incompressible turbomachinery setup, MRF rotating zones, and boundary-layer meshing in SimScale.
-            </p>
-            <div class="project-actions">
-              <a href="https://coursera.org/verify/X23AMEI9P8RY" class="btn btn-outline" target="_blank" rel="noopener">Verify Online</a>
-              <a href="assets/docs/Coursera_Centrifugal_Pump_Certificate.pdf" class="btn btn-outline" target="_blank" rel="noopener">View PDF</a>
-            </div>
-          </div>
-
-          <div class="cred-card">
-            <div class="cred-meta mono">CERTIFICATION • 100% SCORE / TOP PERFORMER</div>
-            <h3>SolidWorks CAD Training</h3>
-            <p>
-              Internshala Trainings. Completed comprehensive part modeling, assembly mating, and 14-sheet engineering drawing capstone (Oscillating Air Piston-Cylinder Assembly) with a 100% top-performer score.
-            </p>
-          </div>
-
-          <div class="cred-card">
-            <div class="cred-meta mono">RESEARCH MANUSCRIPT • CORRESPONDING AUTHOR</div>
-            <h3>Automated Dichroic Window System &amp; FDM Characterization</h3>
-            <p>
-              Co-authored full engineering study integrating ANSYS Explicit Dynamics, ISO/IEC 17025 ASTM testing at Dutech Laboratory, and ESP-32 IoT prototyping.
-            </p>
-            <a href="assets/docs/Research_Paper.pdf" class="btn btn-outline" target="_blank" rel="noopener">Read Manuscript</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <div>
-            <div class="section-kicker mono">04 // GET IN TOUCH</div>
-            <h2>Open to Mechanical Design, FEA/CFD &amp; R&amp;D Roles</h2>
-            <p>
-              Looking for an engineer who can take a concept from SolidWorks and ANSYS straight through lab validation and functional prototyping? Let's connect.
-            </p>
-          </div>
-          <div class="project-actions">
-            <a href="mailto:kondaprathamesh@gmail.com" class="btn btn-primary">kondaprathamesh@gmail.com</a>
-            <a href="https://github.com/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
-            <!-- Replace the href below with your actual LinkedIn profile URL -->
-            <a href="https://www.linkedin.com/in/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© <span id="year"></span> Prathamesh Ravindra Konda • Built &amp; hosted on GitHub Pages</p>
-    </div>
-  </footer>
-
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
-    <img src="" alt="Expanded engineering preview" id="lightboxImg" />
-  </div>
-
-  <script>
-    // Dynamic copyright year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Theme toggle with localStorage persistence
-    const html = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', savedTheme);
-    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-
-    themeToggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-
-    // Project category filtering
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-
-        projectCards.forEach((card) => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !show);
-        });
-      });
-    });
-
-    // Project image switcher
-    document.querySelectorAll('.thumb-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.target);
-        target.src = btn.dataset.src;
-        btn.parentElement.querySelectorAll('.thumb-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-      });
-    });
-
-    // Click-to-zoom lightbox
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-
-    document.querySelectorAll('[data-lightbox]').forEach((img) => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
-      });
-    });
-
-    const closeLightbox = () => {
-      lightbox.classList.remove('open');
-      lightbox.setAttribute('aria-hidden', 'true');
-    };
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-  </script>
-</body>
-</html>
+      border-radius
