@@ -499,4 +499,816 @@
       width: 100%;
       aspect-ratio: 16 / 11;
       background: #ffffff;
-      border-radius
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .thumb-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .thumb-btn {
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .thumb-btn.active,
+    .thumb-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Capstone Visual Data Bars */
+    .chart-block + .chart-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chart-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bar-row { margin-bottom: 10px; }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .bar-label strong { color: var(--text); }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .bar-fill.muted { background: #64748b; }
+    .bar-fill.amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+    .chart-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .skill-card ul {
+      list-style: none;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .skill-card li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .skill-card li:last-child { border-bottom: none; }
+
+    /* Credentials */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .cred-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .cred-meta {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cred-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .cred-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    /* Contact */
+    .contact-card {
+      background: linear-gradient(135deg, var(--surface), var(--surface-soft));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .contact-card h2 { font-size: 1.7rem; margin-bottom: 8px; }
+    .contact-card p { color: var(--text-muted); max-width: 520px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox & Toast */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .project-card,
+      .cred-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .profile-card { margin: 0 auto; }
+      .nav-links { display: none; }
+      .menu-btn { display: grid; }
+    }
+
+    @media (max-width: 560px) {
+      .skills-grid,
+      .kpi-grid,
+      .metrics-strip { grid-template-columns: 1fr; }
+      .project-card { padding: 20px; }
+      .contact-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="brand-dot"></span>PRATHAMESH KONDA</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Switch Light/Dark Mode">☀️</button>
+        <a href="assets/docs/Prathamesh_Konda_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Resume</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill mono"><span class="pulse"></span>OPEN TO MECHANICAL DESIGN, FEA/CFD &amp; R&amp;D ROLES</div>
+          <h1>Mechanical Engineer turning <span class="gradient-text">CAD &amp; Simulation</span> into tested hardware.</h1>
+          <p>
+            Mechanical Engineering graduate from PVG's College of Engineering and Technology, Pune. I combine SolidWorks parametric design, ANSYS &amp; SimScale simulation, ISO-accredited ASTM testing, and ESP-32 mechatronics to build validated engineering systems.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Case Studies</a>
+            <button class="btn btn-outline" id="copyEmailHero">Copy Email</button>
+            <a href="https://github.com/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="metrics-strip">
+            <div class="metric">
+              <strong class="mono">ISO 17025</strong>
+              <span>ASTM D638 &amp; D790 Validation</span>
+            </div>
+            <div class="metric">
+              <strong class="mono">100% Score</strong>
+              <span>SolidWorks Top Performer</span>
+            </div>
+            <div class="metric">
+              <strong class="mono">FEA + CFD</strong>
+              <span>ANSYS &amp; SimScale Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-img-wrap">
+            <img
+              alt="Prathamesh Ravindra Konda"
+              data-candidates="assets/images/profile.png|assets/images/Profile Pic.png|assets/images/profile.png.png|assets/images/profile.jpg|images/profile.png|images/Profile Pic.png|profile.png|Profile Pic.png"
+            />
+            <div class="img-fallback mono">PRK<br />Profile Photo</div>
+          </div>
+          <div class="profile-footer mono">
+            <span>PUNE, INDIA</span>
+            <span>B.E. MECHANICAL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker mono">01 // ENGINEERING CASE STUDIES</div>
+            <h2>Selected Technical Projects</h2>
+          </div>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All (3)</button>
+            <button class="filter-btn" data-filter="research">Research &amp; FEA</button>
+            <button class="filter-btn" data-filter="cad">CAD &amp; Drawings</button>
+            <button class="filter-btn" data-filter="cfd">CFD Simulation</button>
+          </div>
+        </div>
+
+        <div class="projects-list">
+
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="research">
+            <div>
+              <span class="project-tag mono">FINAL YEAR CAPSTONE • CORRESPONDING AUTHOR</span>
+              <h3>Automated Dichroic Window System Using FDM 3D Printing &amp; IoT Control</h3>
+              <p class="project-desc">
+                End-to-end development of a smart shading system integrating a novel 4D "sandwich printing" fabric-embedding process, ANSYS Explicit Dynamics simulation, ISO/IEC 17025 lab testing, and ESP-32 wireless actuation.
+              </p>
+
+              <div class="kpi-grid">
+                <div class="kpi">
+                  <strong class="mono">+40.5% / +67%</strong>
+                  <span>PLA vs. ABS Simulated Tensile / Flexural Peak</span>
+                </div>
+                <div class="kpi">
+                  <strong class="mono">44% Influence</strong>
+                  <span>Layer Height Dominance (0.1 mm = +43.9%)</span>
+                </div>
+                <div class="kpi">
+                  <strong class="mono">0.45x – 0.60x</strong>
+                  <span>Empirical FEA-to-FDM Knock-Down Factors</span>
+                </div>
+                <div class="kpi">
+                  <strong class="mono">180 ± 30 ms</strong>
+                  <span>ESP-32 IoT Response (98% Command Success)</span>
+                </div>
+              </div>
+
+              <ul class="highlights">
+                <li><strong>4D Sandwich Printing:</strong> Embedded pre-tensioned fabric mid-print (50% height) to store elastic energy and achieve repeatable curvature (±3% over 100 cycles) without extra actuators.</li>
+                <li><strong>ISO-Accredited Testing:</strong> Evaluated 6 ASTM D638 tensile and 18 ASTM D790 flexural MWCNT-ABS specimens on an Instron 5969 at Dutech Laboratory; proved infill plateaus past 60% (+1.7% gain to 90%, saving up to 33% material/time).</li>
+                <li><strong>Sustainability:</strong> Bio-based PLA outperformed petroleum-based ABS structurally while cutting embodied carbon by ~50% (~3.75 vs. ~7.5 kg CO₂e per window unit).</li>
+              </ul>
+
+              <div class="pills mono">
+                <span class="pill">SolidWorks</span>
+                <span class="pill">ANSYS Explicit Dynamics</span>
+                <span class="pill">FDM &amp; DOE</span>
+                <span class="pill">ASTM D638 / D790</span>
+                <span class="pill">ESP-32 / L298N</span>
+              </div>
+
+              <div class="actions">
+                <a href="assets/docs/Research_Paper.pdf" class="btn btn-primary" target="_blank" rel="noopener">Read Research Manuscript (PDF)</a>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="chart-block">
+                <div class="chart-title mono">Material Strength: ANSYS vs. Physical FDM</div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>PLA Flexural (Simulated)</span><strong class="mono">84.3 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>PLA Tensile (Simulated)</span><strong class="mono">58.6 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 70%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>ABS Flexural (Simulated)</span><strong class="mono">50.5 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill muted" style="width: 60%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>MWCNT-ABS Flexural (Physical Peak)</span><strong class="mono">49.9 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill amber" style="width: 59%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>MWCNT-ABS Tensile (Physical Avg)</span><strong class="mono">20.5 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill amber" style="width: 24%"></div></div>
+                </div>
+              </div>
+
+              <div class="chart-block">
+                <div class="chart-title mono">Layer Height Impact on Flexural Strength</div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>0.1 mm Layer Height (Optimal)</span><strong class="mono">44.41 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 89%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>0.2 mm Layer Height</span><strong class="mono">38.81 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>0.3 mm Layer Height</span><strong class="mono">30.86 MPa</strong></div>
+                  <div class="bar-track"><div class="bar-fill muted" style="width: 62%"></div></div>
+                </div>
+                <p class="chart-note">Tested at Dutech Laboratory India Pvt. Ltd. (ISO/IEC 17025:2017) • Co-authors: A. R. Patil, A. M. Kulkarni</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="cad">
+            <div>
+              <span class="project-tag mono">MECHANICAL CAD &amp; DRAFTING • TOP PERFORMER</span>
+              <h3>Oscillating Air Piston-Cylinder Assembly &amp; 14-Sheet Drawing Package</h3>
+              <p class="project-desc">
+                Complete parametric 3D modeling, kinematic assembly mating, Center of Mass analysis, and manufacturing-ready orthographic drawings for an 11-component oscillating air piston-cylinder mechanism in SolidWorks.
+              </p>
+
+              <div class="kpi-grid">
+                <div class="kpi">
+                  <strong class="mono">11 Parts</strong>
+                  <span>Full Parametric BOM &amp; Exploded Assembly</span>
+                </div>
+                <div class="kpi">
+                  <strong class="mono">14 Sheets</strong>
+                  <span>Orthographics, Details A–C &amp; Section D-D</span>
+                </div>
+              </div>
+
+              <ul class="highlights">
+                <li><strong>Manufacturing Package:</strong> Detailed imperial-unit drawings for Base, Connecting Bolt, Shaft Wheel, Small/Big Bars, Cylinder, Main Body, Holder, Piston, Fly Wheel, and Bolt with balloon callouts.</li>
+                <li><strong>Center of Mass Study:</strong> Established coordinate system (X, Y, Z), verified 0.070" and 0.050" clearances, and documented the 7° cylinder tilt arrangement on Sheet 14.</li>
+              </ul>
+
+              <div class="pills mono">
+                <span class="pill">SolidWorks 3D CAD</span>
+                <span class="pill">Engineering Drawings</span>
+                <span class="pill">Exploded BOM</span>
+                <span class="pill">Center of Mass</span>
+              </div>
+
+              <div class="actions">
+                <a href="assets/docs/SolidWorks_Project_Drawings.pdf" class="btn btn-primary" target="_blank" rel="noopener">View 14-Sheet Drawings (PDF)</a>
+                <a href="assets/cad/Air-Piston-Cylinder-CAD.zip" class="btn btn-outline" download>Download CAD (.ZIP)</a>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="visual-stage">
+                <img
+                  id="pistonMainImg"
+                  alt="SolidWorks Air Piston-Cylinder Assembly"
+                  data-lightbox
+                  data-candidates="assets/images/piston-assembly-1.jpg|assets/images/Assembly Air Piston Cylinder.jpg|assets/images/piston-assembly-1.jpg.jpg|assets/images/piston-assembly-1.JPG|images/piston-assembly-1.jpg|piston-assembly-1.jpg|Assembly Air Piston Cylinder.jpg"
+                />
+                <div class="img-fallback mono">Check filename:<br />assets/images/piston-assembly-1.jpg</div>
+              </div>
+              <div class="thumb-row">
+                <button
+                  class="thumb-btn active"
+                  data-target="pistonMainImg"
+                  data-candidates="assets/images/piston-assembly-1.jpg|assets/images/Assembly Air Piston Cylinder.jpg|assets/images/piston-assembly-1.jpg.jpg|assets/images/piston-assembly-1.JPG|images/piston-assembly-1.jpg|piston-assembly-1.jpg|Assembly Air Piston Cylinder.jpg"
+                >Isometric Render 1</button>
+                <button
+                  class="thumb-btn"
+                  data-target="pistonMainImg"
+                  data-candidates="assets/images/piston-assembly-2.jpg|assets/images/Assembly.jpg|assets/images/piston-assembly-2.jpg.jpg|assets/images/piston-assembly-2.JPG|images/piston-assembly-2.jpg|piston-assembly-2.jpg|Assembly.jpg"
+                >Isometric Render 2</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="cfd">
+            <div>
+              <span class="project-tag mono">COMPUTATIONAL FLUID DYNAMICS • SIMSCALE</span>
+              <h3>Incompressible CFD Simulation Through a Centrifugal Pump</h3>
+              <p class="project-desc">
+                Set up and meshed a 3D incompressible steady-state CFD simulation of water flow through a centrifugal pump using a Multiple Reference Frame (MRF) rotating impeller domain in SimScale.
+              </p>
+
+              <div class="kpi-grid">
+                <div class="kpi">
+                  <strong class="mono">MRF Zone</strong>
+                  <span>Rotating Impeller Domain Modeling</span>
+                </div>
+                <div class="kpi">
+                  <strong class="mono">56 Wall Faces</strong>
+                  <span>Inflated Boundary Layers + Refinement</span>
+                </div>
+              </div>
+
+              <ul class="highlights">
+                <li><strong>Physics &amp; Boundaries:</strong> Configured incompressible water flow with Velocity Inlet, Pressure Outlet, and 56 no-slip wall faces across the volute casing and suction/discharge pipes.</li>
+                <li><strong>Mesh Validation:</strong> Generated volumetric CFD mesh (Mesh 3) with wall boundary-layer inflation and local impeller element refinement, inspected via cross-sectional mesh clipping.</li>
+              </ul>
+
+              <div class="pills mono">
+                <span class="pill">SimScale CFD</span>
+                <span class="pill">MRF Rotating Zone</span>
+                <span class="pill">Boundary Layer Mesh</span>
+                <span class="pill">Turbomachinery</span>
+              </div>
+
+              <div class="actions">
+                <a href="https://www.simscale.com/workbench/?pid=1527051713823831085" class="btn btn-primary" target="_blank" rel="noopener">Open Live SimScale Project</a>
+                <a href="https://coursera.org/verify/X23AMEI9P8RY" class="btn btn-outline" target="_blank" rel="noopener">Verify Certificate</a>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="visual-stage">
+                <img
+                  id="pumpMainImg"
+                  alt="Centrifugal Pump CFD Mesh in SimScale"
+                  data-lightbox
+                  data-candidates="assets/images/pump-mesh.jpg|assets/images/Image 2.jpg|assets/images/pump-mesh.jpg.jpg|assets/images/pump-mesh.JPG|images/pump-mesh.jpg|pump-mesh.jpg|Image 2.jpg"
+                />
+                <div class="img-fallback mono">Check filename:<br />assets/images/pump-mesh.jpg</div>
+              </div>
+              <div class="thumb-row">
+                <button
+                  class="thumb-btn active"
+                  data-target="pumpMainImg"
+                  data-candidates="assets/images/pump-mesh.jpg|assets/images/Image 2.jpg|assets/images/pump-mesh.jpg.jpg|assets/images/pump-mesh.JPG|images/pump-mesh.jpg|pump-mesh.jpg|Image 2.jpg"
+                >Mesh Clip</button>
+                <button
+                  class="thumb-btn"
+                  data-target="pumpMainImg"
+                  data-candidates="assets/images/pump-setup.jpg|assets/images/Image 1.jpg|assets/images/pump-setup.jpg.jpg|assets/images/pump-setup.JPG|images/pump-setup.jpg|pump-setup.jpg|Image 1.jpg"
+                >Workbench Setup</button>
+                <button
+                  class="thumb-btn"
+                  data-target="pumpMainImg"
+                  data-candidates="assets/images/pump-geometry.jpg|assets/images/Image 3.jpg|assets/images/pump-geometry.jpg.jpg|assets/images/pump-geometry.JPG|images/pump-geometry.jpg|pump-geometry.jpg|Image 3.jpg"
+                >Boundary Conditions</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker mono">02 // TECHNICAL CAPABILITIES</div>
+            <h2>Engineering Stack</h2>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3>CAD &amp; Design</h3>
+            <ul>
+              <li>SolidWorks (Parts, Assemblies, Drawings)</li>
+              <li>GD&amp;T &amp; Tolerance Stack-ups</li>
+              <li>Exploded Views &amp; BOMs</li>
+              <li>Design for Additive Mfg (DFAM)</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>FEA &amp; CFD</h3>
+            <ul>
+              <li>ANSYS Workbench (Explicit Dynamics)</li>
+              <li>SimScale Cloud CFD (MRF Zones)</li>
+              <li>Inflation Layers &amp; Local Meshing</li>
+              <li>Simulation-to-Lab Correlation</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Manufacturing &amp; Testing</h3>
+            <ul>
+              <li>FDM 3D Printing &amp; DOE Optimization</li>
+              <li>4D Sandwich Fabric-Embedding</li>
+              <li>ASTM D638 Tensile &amp; D790 Flexural</li>
+              <li>PLA, ABS &amp; MWCNT Composites</li>
+            </ul>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Mechatronics &amp; IoT</h3>
+            <ul>
+              <li>ESP-32 (Arduino IDE / Wi-Fi)</li>
+              <li>L298N H-Bridge Motor Control</li>
+              <li>DC &amp; 28BYJ-48 Stepper Actuation</li>
+              <li>Embedded HTTP Web Interfaces</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section id="credentials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker mono">03 // BACKGROUND</div>
+            <h2>Education &amp; Verified Credentials</h2>
+          </div>
+        </div>
+        <div class="cred-grid">
+          <div class="cred-card reveal">
+            <div class="cred-meta mono">EDUCATION • PUNE, INDIA</div>
+            <h3>B.E. in Mechanical Engineering</h3>
+            <p>Pune Vidyarthi Griha's College of Engineering and Technology (PVG's COET). Focused on mechanical design, FEA/CFD simulation, additive manufacturing, and electromechanical prototyping.</p>
+          </div>
+          <div class="cred-card reveal">
+            <div class="cred-meta mono">CERTIFICATION • AUG 28, 2024</div>
+            <h3>CFD Simulation Through a Centrifugal Pump</h3>
+            <p>Coursera Project Network (Instructor: Jousef Murad). Covered incompressible turbomachinery setup, MRF rotating zones, and boundary-layer meshing in SimScale.</p>
+            <div class="actions">
+              <a href="https://coursera.org/verify/X23AMEI9P8RY" class="btn btn-outline" target="_blank" rel="noopener">Verify Online</a>
+              <a href="assets/docs/Coursera_Centrifugal_Pump_Certificate.pdf" class="btn btn-outline" target="_blank" rel="noopener">Certificate PDF</a>
+            </div>
+          </div>
+          <div class="cred-card reveal">
+            <div class="cred-meta mono">CERTIFICATION • 100% SCORE / TOP PERFORMER</div>
+            <h3>SolidWorks CAD Training</h3>
+            <p>Internshala Trainings. Completed part modeling, assembly mating, and the 14-sheet Oscillating Air Piston-Cylinder engineering drawing capstone with a 100% top-performer score.</p>
+          </div>
+          <div class="cred-card reveal">
+            <div class="cred-meta mono">RESEARCH MANUSCRIPT • CORRESPONDING AUTHOR</div>
+            <h3>Automated Dichroic Window &amp; FDM Characterization</h3>
+            <p>Co-authored full research manuscript combining ANSYS Explicit Dynamics, ISO/IEC 17025 ASTM testing at Dutech Laboratory, and ESP-32 IoT prototyping.</p>
+            <a href="assets/docs/Research_Paper.pdf" class="btn btn-outline" target="_blank" rel="noopener">Read Manuscript</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <div class="kicker mono">04 // LET'S CONNECT</div>
+            <h2>Ready to contribute to your engineering team.</h2>
+            <p>Available for Mechanical Design, FEA/CFD Simulation, Additive Manufacturing, and R&amp;D roles. Reach out directly by email or explore my repositories.</p>
+          </div>
+          <div class="actions">
+            <a href="mailto:kondaprathamesh@gmail.com" class="btn btn-primary">kondaprathamesh@gmail.com</a>
+            <button class="btn btn-outline" id="copyEmailFooter">Copy Email</button>
+            <a href="https://github.com/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Prathamesh Ravindra Konda • Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+    <img src="" alt="Expanded view" id="lightboxImg" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Email copied to clipboard</div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smart Image Auto-Loader (tries multiple common paths/filenames automatically)
+    function loadSmartImage(imgEl, candidateString) {
+      const candidates = candidateString.split('|').map((s) => s.trim()).filter(Boolean);
+      const fallback = imgEl.parentElement.querySelector('.img-fallback');
+      let idx = 0;
+
+      imgEl.style.display = 'block';
+      if (fallback) fallback.style.display = 'none';
+
+      function tryNext() {
+        if (idx >= candidates.length) {
+          imgEl.style.display = 'none';
+          if (fallback) fallback.style.display = 'block';
+          return;
+        }
+        const path = encodeURI(candidates[idx++]);
+        imgEl.onerror = tryNext;
+        imgEl.src = path;
+      }
+      tryNext();
+    }
+
+    document.querySelectorAll('img[data-candidates]').forEach((img) => {
+      loadSmartImage(img, img.dataset.candidates);
+    });
+
+    // Thumbnail switchers
+    document.querySelectorAll('.thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        loadSmartImage(target, btn.dataset.candidates);
+        btn.parentElement.querySelectorAll('.thumb-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Theme Toggle
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // Category Filters
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('[data-lightbox]').forEach((img) => {
+      img.addEventListener('click', () => {
+        if (!img.src || img.style.display === 'none') return;
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    };
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Copy Email + Toast
+    const toast = document.getElementById('toast');
+    function copyEmail() {
+      navigator.clipboard.writeText('kondaprathamesh@gmail.com');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    document.getElementById('copyEmailHero').addEventListener('click', copyEmail);
+    document.getElementById('copyEmailFooter').addEventListener('click', copyEmail);
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
