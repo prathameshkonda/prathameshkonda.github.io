@@ -1,1862 +1,347 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prathamesh Konda | Mechanical Engineer &amp; Product Analyst (PLM / CAD / CAE)</title>
-  <meta name="description" content="Mechanical Engineering Portfolio of Prathamesh Konda — Product Analyst at PTC (Windchill WGM & CAD/PLM), HVAC/MEP & BIM Design, Multi-CAD, FEA/CFD Analysis, and Sustainable Engineering." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #ffffff;
-      --bg-alt: #f4f6f9;
-      --surface: #ffffff;
-      --surface-soft: #eef2f6;
-      --border: #dfe5ec;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --accent-soft: rgba(29, 78, 216, 0.09);
-      --shadow: 0 14px 34px -18px rgba(15, 23, 42, 0.16);
-      --radius: 12px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b111d;
-      --bg-alt: #101827;
-      --surface: #151f32;
-      --surface-soft: #1c2940;
-      --border: #25344d;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.65);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.68;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Sora', sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    .mono { font-family: 'IBM Plex Mono', monospace; }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      gap: 16px;
-    }
-
-    .brand {
-      font-family: 'Sora', sans-serif;
-      font-weight: 700;
-      font-size: 1.06rem;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .brand-bar {
-      width: 4px;
-      height: 22px;
-      border-radius: 3px;
-      background: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.89rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-    }
-
-    .menu-btn { display: none; }
-
-    .mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      padding: 14px 24px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: var(--text); text-decoration: none; font-weight: 600; padding: 6px 0; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-      font-family: inherit;
-      white-space: nowrap;
-    }
-
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-
-    .btn-light { background: #ffffff; color: #0f172a; }
-    .btn-light:hover { background: #e2e8f0; transform: translateY(-1px); }
-
-    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.17); border-color: #ffffff; }
-
-    /* Executive Hero Banner */
-    .hero {
-      background: linear-gradient(135deg, #0b1e33 0%, #122d4c 58%, #1d4ed8 145%);
-      color: #ffffff;
-      padding: 74px 0 70px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.38fr 0.72fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #93c5fd;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.25rem, 4.4vw, 3.35rem);
-      line-height: 1.08;
-      margin-bottom: 14px;
-    }
-
-    .hero-tagline {
-      font-size: 1.08rem;
-      color: #dbeafe;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-
-    .hero-sub {
-      color: #cbd5e1;
-      max-width: 620px;
-      font-size: 0.97rem;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-photo-wrap {
-      max-width: 310px;
-      margin-left: auto;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-photo-wrap img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-    }
-
-    .hero-photo-caption {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: #cbd5e1;
-      margin-top: 10px;
-      padding: 0 4px;
-    }
-
-    /* Alternating Sections */
-    section { padding: 72px 0; }
-    .bg-alt {
-      background: var(--bg-alt);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title-block { margin-bottom: 34px; }
-
-    .section-kicker {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .section-title-block h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
-
-    .section-divider {
-      width: 54px;
-      height: 3px;
-      background: var(--accent);
-      border-radius: 99px;
-      margin-top: 12px;
-    }
-
-    /* About Section */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .about-prose p {
-      color: var(--text-muted);
-      font-size: 0.99rem;
-      margin-bottom: 18px;
-    }
-
-    .about-prose p strong { color: var(--text); }
-
-    .about-sidebar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .about-sidebar h3 {
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .quick-fact {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .quick-fact:last-child { border-bottom: none; }
-    .quick-fact span { display: block; font-size: 0.75rem; color: var(--text-muted); }
-    .quick-fact strong { font-size: 0.9rem; color: var(--text); }
-    .quick-fact a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .quick-fact a:hover { text-decoration: underline; }
-
-    /* Projects */
-    .projects-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .project-card.featured {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-    }
-
-    .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .project-card.hidden { display: none; }
-
-    .project-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9.5;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .project-card.featured .project-thumb {
-      aspect-ratio: auto;
-      height: 100%;
-      min-height: 290px;
-      border-bottom: none;
-      border-right: 1px solid var(--border);
-    }
-
-    .project-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .project-card:hover .project-thumb img { transform: scale(1.04); }
-
-    .thumb-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      background: rgba(15, 23, 42, 0.85);
-      color: #ffffff;
-      font-size: 0.69rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .graphic-banner {
-      width: 100%;
-      height: 100%;
-      padding: 46px 24px 22px;
-      background: linear-gradient(135deg, #0b1e33 0%, #16375b 100%);
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 11px;
-    }
-
-    .graphic-banner.mep {
-      background: linear-gradient(135deg, #0c2338 0%, #114b5f 100%);
-    }
-
-    .graphic-banner.fsae {
-      background: linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
-    }
-
-    .mep-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .mep-tile {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .mep-tile strong {
-      display: block;
-      font-size: 0.82rem;
-      color: #ffffff;
-      line-height: 1.25;
-      margin-bottom: 2px;
-    }
-
-    .mep-tile span { font-size: 0.7rem; color: #bae6fd; }
-
-    .bar-row { font-size: 0.76rem; }
-    .bar-top { display: flex; justify-content: space-between; margin-bottom: 4px; color: #dbeafe; }
-    .bar-track { height: 8px; background: rgba(255, 255, 255, 0.16); border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #38bdf8; border-radius: 99px; }
-    .bar-fill.gold { background: #fbbf24; }
-
-    .project-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .project-body h3 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
-    .project-card.featured .project-body h3 { font-size: 1.36rem; }
-    .project-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
-
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-    .pill {
-      font-size: 0.73rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .card-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .card-btns .btn { padding: 9px 12px; font-size: 0.82rem; }
-
-    /* Experience & Education Timeline */
-    .timeline-group-title {
-      font-size: 1.18rem;
-      margin: 28px 0 18px;
-      color: var(--text);
-    }
-
-    .timeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .timeline-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 28px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 235px 1fr;
-      gap: 24px;
-    }
-
-    .timeline-card.current {
-      border-color: var(--accent);
-      box-shadow: 0 14px 36px -18px rgba(29, 78, 216, 0.28);
-    }
-
-    .timeline-left {
-      border-right: 1px solid var(--border);
-      padding-right: 20px;
-    }
-
-    .timeline-date {
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .timeline-org { font-weight: 700; font-size: 0.98rem; color: var(--text); margin-bottom: 4px; }
-    .timeline-loc { font-size: 0.82rem; color: var(--text-muted); }
-
-    .timeline-right h3 { font-size: 1.1rem; margin-bottom: 10px; }
-    .timeline-right ul { margin-left: 18px; color: var(--text-muted); font-size: 0.91rem; }
-    .timeline-right li { margin-bottom: 6px; }
-    .timeline-right li strong { color: var(--text); }
-    .timeline-right p { color: var(--text-muted); font-size: 0.91rem; margin-bottom: 8px; }
-
-    .sub-projects {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .sub-projects strong { color: var(--text); }
-
-    /* 6-Category Skills Matrix */
-    .skills-matrix {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .skill-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .skill-box h3 {
-      font-size: 0.83rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .skill-box ul { list-style: none; font-size: 0.89rem; color: var(--text-muted); }
-    .skill-box li { padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; }
-    .skill-box li::before { content: "▪"; color: var(--accent); font-size: 0.8rem; line-height: 1.5; }
-
-    /* Certifications & Interests */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 24px;
-    }
-
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .panel-card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .award-item {
-      padding: 12px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .award-item:last-child { border-bottom: none; }
-    .award-item strong { display: block; font-size: 0.95rem; color: var(--text); }
-    .award-meta { font-size: 0.76rem; color: var(--accent); font-weight: 600; margin: 2px 0 6px; }
-    .award-item p { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 8px; }
-
-    .interest-tags { display: flex; flex-wrap: wrap; gap: 9px; }
-    .interest-tag {
-      padding: 8px 13px;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    /* Contact & Footer */
-    .contact-wrap { text-align: center; max-width: 680px; margin: 0 auto; }
-    .contact-wrap h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 12px; }
-    .contact-wrap p { color: var(--text-muted); margin-bottom: 24px; }
-    .contact-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    /* Modals & Standalone Dossier Window */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.8);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 500;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-window {
-      width: 100%;
-      max-width: 960px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-    }
-
-    .dossier-page { display: none; padding: 36px 0 72px; }
-    .dossier-page.active { display: block; }
-
-    .dossier-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .dossier-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 16px 26px;
-      background: var(--bg-alt);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .dossier-body { padding: 30px; }
-    .dossier-body h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 10px; }
-    .dossier-sub { color: var(--text-muted); margin-bottom: 22px; }
-
-    .dossier-kpis {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .d-kpi {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px;
-    }
-
-    .d-kpi strong { display: block; font-size: 0.98rem; color: var(--accent); }
-    .d-kpi span { font-size: 0.76rem; color: var(--text-muted); }
-
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 22px;
-    }
-
-    .tab-btn {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-alt);
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
-
-    .detail-list { margin-left: 18px; color: var(--text-muted); font-size: 0.94rem; }
-    .detail-list li { margin-bottom: 10px; }
-    .detail-list strong { color: var(--text); }
-
-    .data-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
-    .data-table th, .data-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    .data-table th { color: var(--text-muted); font-weight: 600; }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .gallery-item {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      aspect-ratio: 16 / 11;
-      object-fit: contain;
-      background: #ffffff;
-      border-radius: 6px;
-      cursor: zoom-in;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .gallery-caption { font-size: 0.8rem; color: var(--text-muted); }
-
-    /* Lightbox & Toast */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 24px;
-    }
-
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 10px; background: #ffffff; }
-
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 1.25rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 1200;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 960px) {
-      .hero-grid, .about-grid, .projects-grid, .project-card.featured, .skills-matrix, .split-grid, .timeline-card {
-        grid-template-columns: 1fr;
-      }
-      .project-card.featured .project-thumb { border-right: none; border-bottom: 1px solid var(--border); }
-      .timeline-left { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 12px; }
-      .hero-photo-wrap { margin: 0 auto; }
-      .nav-links { display: none; }
-      .menu-btn { display: grid; }
-      .dossier-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 560px) {
-      .dossier-kpis, .card-btns, .mep-grid { grid-template-columns: 1fr; }
-      .dossier-body { padding: 20px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prathamesh Konda | Mechanical Engineer & Product Analyst (PLM, CAD, CAE)</title>
+<meta name="description" content="Portfolio of Prathamesh Konda: Product Analyst at PTC (Windchill WGM, CAD/PLM), HVAC/MEP and BIM design, FEA/CFD analysis, and Formula SAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eff3fa;--card:#fafcff;--ink:#0e1a33;--mute:#54627c;--line:#cbd6e8;--acc:#1d4ed8;--acc2:#0369a1;--accsoft:#dde7fa;--on:#fff}
+[data-theme=dark]{--paper:#0a111f;--card:#111b2f;--ink:#e6edf8;--mute:#95a5c1;--line:#22314f;--acc:#6ea0ff;--acc2:#9cc3ff;--accsoft:#162648;--on:#06122b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.02rem;transition:background .25s,color .25s}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;text-decoration:none;font-size:1.1rem}
+.links{display:flex;gap:22px;list-style:none}
+.links a{text-decoration:none;color:var(--mute);font-size:.92rem;font-weight:500}
+.links a:hover{color:var(--acc)}
+.nav-r{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 .88rem Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.p:hover{filter:brightness(1.12);color:var(--on)}
+.ib{width:38px;padding:0;height:38px}
+.menu{display:none}
+/* hero: engineering title block */
+.hero{padding:76px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;line-height:.98}
+.dim{display:flex;align-items:center;gap:10px;margin:18px 0 22px;color:var(--acc);font-size:.75rem;max-width:520px}
+.dim i{flex:1;height:1px;background:currentColor;position:relative;transform-origin:left;animation:draw 1.1s .2s both cubic-bezier(.2,.7,.2,1)}
+.dim i::before,.dim i::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:currentColor}
+.dim i::before{left:0}.dim i::after{right:0}
+@keyframes draw{from{transform:scaleX(0)}}
+.lead{font-size:1.14rem;color:var(--mute);max-width:560px;margin-bottom:28px}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.tb{border:1.5px solid var(--ink);background:var(--card);font-size:.8rem}
+.tb-top{border-bottom:1.5px solid var(--ink)}
+.tb-top img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center top;border-bottom:1.5px solid var(--ink);display:block;background:var(--accsoft)}
+.tb-top div{padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.tb-top b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:700}
+.tb-top span{color:var(--mute)}
+.tb-row{display:grid;grid-template-columns:104px 1fr;border-bottom:1px solid var(--line)}
+.tb-row:last-child{border-bottom:0}
+.tb-row span{padding:8px 12px;color:var(--mute);border-right:1px solid var(--line)}
+.tb-row b{padding:8px 12px;font-weight:500}
+section{padding:68px 0;border-top:1px solid var(--line)}
+.sh{margin-bottom:34px}
+.sh h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700}
+.sh p{color:var(--mute);margin-top:8px;max-width:600px}
+.about{display:grid;grid-template-columns:1.3fr .7fr;gap:48px}
+.about p{margin-bottom:16px;color:var(--mute);max-width:66ch}
+.about p strong{color:var(--ink);font-weight:600}
+.facts{border-left:2px solid var(--acc);padding-left:22px;align-self:start}
+.facts div{margin-bottom:16px}
+.facts span{display:block;font-size:.8rem;color:var(--mute)}
+.facts strong{font-weight:600}
+.facts a{color:var(--acc);font-weight:600}
+/* timeline */
+.tl{position:relative;margin-left:8px;border-left:1.5px solid var(--line)}
+.job{position:relative;padding:0 0 34px 32px;display:grid;grid-template-columns:200px 1fr;gap:26px}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--mute)}
+.job.now::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px var(--accsoft)}
+.job-l .d{font-size:.78rem;color:var(--acc);font-weight:500}
+.job-l b{display:block;font-weight:600;line-height:1.3;margin-top:4px}
+.job-l span{font-size:.85rem;color:var(--mute)}
+.job-r h3{font-size:1.2rem;margin-bottom:8px}
+.job-r ul{margin-left:18px;color:var(--mute);font-size:.95rem;max-width:70ch}
+.job-r li{margin-bottom:5px}
+.job-r li strong{color:var(--ink);font-weight:600}
+.job-r .k{margin-top:10px;font-size:.88rem;color:var(--mute);background:var(--accsoft);padding:9px 12px;border-radius:6px}
+.job-r .k b{color:var(--ink)}
+h3.sub{font-size:1.3rem;margin:14px 0 24px}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.fb{padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 .85rem Figtree,sans-serif;cursor:pointer}
+.fb.on,.fb:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.proj{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.proj.hide{display:none}
+.pv{aspect-ratio:4/3;background:var(--accsoft);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px}
+.pv img{width:100%;height:100%;object-fit:cover;margin:-14px;padding:0;max-width:none}
+.pv .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2.3rem;line-height:1;color:var(--acc)}
+.pv .big small{display:block;font:500 .72rem Figtree,sans-serif;color:var(--mute);margin-top:6px;letter-spacing:0}
+.proj h3{font-size:1.35rem;margin-bottom:4px}
+.proj .meta{font-size:.82rem;color:var(--acc);font-weight:500;margin-bottom:10px}
+.proj p{color:var(--mute);font-size:.96rem;max-width:68ch;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags span{font-size:.76rem;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--mute)}
+.pb{display:flex;gap:8px;flex-wrap:wrap}
+/* skills */
+.sk{border-top:1px solid var(--ink)}
+.sk div{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sk b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;font-weight:700}
+.sk span{color:var(--mute);font-size:.95rem}
+/* creds */
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
+.cred{padding:16px 0;border-bottom:1px solid var(--line)}
+.cred:first-of-type{border-top:1px solid var(--ink)}
+.cred strong{display:block;font-weight:600}
+.cred small{color:var(--acc);font-weight:500;font-size:.8rem}
+.cred p{color:var(--mute);font-size:.92rem;margin:4px 0 8px}
+.cred .btn{padding:5px 11px;font-size:.78rem;margin-right:6px}
+.int{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.int span{padding:7px 13px;border-radius:99px;background:var(--accsoft);font-size:.88rem;font-weight:500}
+.contact{text-align:left;background:var(--ink);color:var(--paper)}
+.contact h2{font-size:clamp(2rem,5vw,3.4rem);max-width:14ch;margin-bottom:14px}
+.contact p{opacity:.75;max-width:52ch;margin-bottom:26px}
+.contact .btn{border-color:color-mix(in srgb,var(--paper) 40%,transparent);color:var(--paper)}
+.contact .btn:hover{border-color:var(--paper);color:var(--paper)}
+.contact .btn.p{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+footer{padding:22px 0;font-size:.84rem;color:var(--mute)}
+/* modal & dossier */
+.bd{position:fixed;inset:0;background:rgba(5,12,10,.78);display:none;align-items:center;justify-content:center;z-index:200;padding:18px}
+.bd.open{display:flex}
+.modal{width:100%;max-width:940px;max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--acc);font-weight:600}
+.dbody{padding:28px}
+.dbody h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:8px}
+.dsub{color:var(--mute);margin-bottom:22px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.kpis div{border:1px solid var(--line);border-radius:6px;padding:12px}
+.kpis b{display:block;color:var(--acc);font-size:.95rem}
+.kpis span{font-size:.78rem;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.tabs button{padding:7px 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 .85rem Figtree,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.pane{display:none}.pane.on{display:block}
+.pane ul{margin-left:18px;color:var(--mute);font-size:.95rem}
+.pane li{margin-bottom:10px}.pane li strong{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.gal img{width:100%;aspect-ratio:16/11;object-fit:contain;background:#fff;border-radius:6px;cursor:zoom-in;display:block;margin-bottom:6px}
+.gal small{color:var(--mute)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:300}
+.lb.open{display:flex}.lb img{max-width:92vw;max-height:88vh;background:#fff;border-radius:8px}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:.85rem;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:400}
+.toast.show{opacity:1;transform:none}
+#solo{display:none;padding:32px 0 64px}#solo.on{display:block}
+#solo .modal{max-height:none;overflow:visible}
+@media(max-width:900px){
+.hero-grid,.about,.two,.proj,.job,.sk div{grid-template-columns:1fr}
+.links{display:none}.menu{display:inline-flex}
+.job{gap:6px}.kpis{grid-template-columns:1fr 1fr}.pv{max-width:340px}.sk div{gap:4px}
+}
+.mm{display:none;flex-direction:column;padding:10px 24px 16px;border-top:1px solid var(--line)}
+.mm.open{display:flex}.mm a{padding:7px 0;text-decoration:none;font-weight:500}
+@media(prefers-reduced-motion:reduce){.dim i{animation:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header>
-    <div class="container nav">
-      <a href="index.html" class="brand">
-        <span class="brand-bar"></span>
-        <span>Prathamesh Konda</span>
-      </a>
-      <ul class="nav-links" id="mainNavLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Engineering Projects</a></li>
-        <li><a href="#experience">Experience &amp; Education</a></li>
-        <li><a href="#skills">Technical Skills</a></li>
-        <li><a href="#awards">Certifications &amp; Interests</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌙</button>
-        <a href="assets/docs/Prathamesh_Konda_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Resume PDF</a>
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-      </div>
-    </div>
-    <nav class="mobile-menu" id="mobileMenu">
-      <a href="#about">About</a>
-      <a href="#projects">Engineering Projects</a>
-      <a href="#experience">Experience &amp; Education</a>
-      <a href="#skills">Technical Skills</a>
-      <a href="#awards">Certifications &amp; Interests</a>
-    </nav>
-  </header>
-
-  <!-- STANDALONE PROJECT WINDOW (Opens when URL has ?project=...) -->
-  <main class="dossier-page" id="standaloneDossier">
-    <div class="container">
-      <div class="dossier-shell" id="standaloneContent"></div>
-    </div>
-  </main>
-
-  <!-- MAIN PORTFOLIO -->
-  <main id="mainPortfolio">
-
-    <!-- Executive Hero Banner -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-kicker mono"><span class="live-dot"></span>PRODUCT ANALYST AT PTC • PUNE, INDIA</div>
-          <h1>Prathamesh Konda</h1>
-          <div class="hero-tagline">Mechanical Engineer | Product Analyst (PLM &amp; Technical Support) | Multi-CAD, CAE &amp; BIM</div>
-          <p class="hero-sub">
-            Mechanical Engineer (Honours in Robotics &amp; Automation) supporting PTC Windchill Workgroup Manager and enterprise CAD/PLM environments—backed by experience in global ECO/PLM workflows, large-scale HVAC/MEP &amp; BIM design, FEA/CFD analysis, and Formula SAE.
-          </p>
-          <div class="hero-actions">
-            <button class="btn btn-light" onclick="openSummaryModal()">⚡ Click Here for 2-Minute Summary</button>
-            <a href="#projects" class="btn btn-outline-light">Explore Projects</a>
-            <a href="https://www.linkedin.com/in/prathameshkonda" class="btn btn-outline-light" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </div>
-        </div>
-
-        <div class="hero-photo-wrap">
-          <img src="assets/profile.png" alt="Prathamesh Ravindra Konda" />
-          <div class="hero-photo-caption mono">
-            <span>PTC • WINDCHILL PLM</span>
-            <span>B.E. MECH (HONOURS)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-      <div class="container">
-        <div class="section-title-block">
-          <div class="section-kicker mono">01 // PROFILE</div>
-          <h2>About</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-prose">
-            <p>
-              I am a <strong>Mechanical Engineer and Product Analyst at PTC</strong> in Pune, India, holding a B.E. in Mechanical Engineering with <strong>Honours in Robotics &amp; Automation</strong> from Savitribai Phule Pune University (PVG's COET). In my current role at PTC, I specialize in <strong>Windchill Workgroup Manager (WGM)</strong> and multi-CAD/PLM integration—guiding global customers and partners through troubleshooting, configuration, and lifecycle best practices while authoring reusable technical knowledge articles.
-            </p>
-            <p>
-              Before joining PTC, I worked in building-services engineering at <strong>Dar Al-Handasah</strong> and <strong>NY Engineers</strong>, delivering ASHRAE-compliant HVAC/MEP designs, HAP/Trace 3D Plus load calculations, and Revit MEP / Navisworks BIM coordination for major commercial and infrastructure projects across the Middle East and Africa—including <strong>Al Maktoum International Airport (IATA: DWC)</strong> in Dubai, coastal developments in Ajman, and water treatment plants in Angola.
-            </p>
-            <p>
-              My engineering foundation also spans manufacturing R&amp;D, product lifecycle analytics, and field execution: building <strong>Power BI ECO dashboards</strong> and automation roadmaps at <strong>Sandvik Coromant</strong>, applying DFMA and GD&amp;T to automotive structural components at <strong>Belrise Industries</strong>, supervising industrial conveyor commissioning at <strong>Tsubaki Conveyor Systems</strong>, and designing composite aerodynamic bodywork for Formula SAE with <strong>Team Maverick</strong>.
-            </p>
-          </div>
-
-          <aside class="about-sidebar">
-            <h3 class="mono">Quick Snapshot</h3>
-            <div class="quick-fact">
-              <span>Current Role</span>
-              <strong>Product Analyst — PTC (Windchill WGM &amp; CAD/PLM)</strong>
-            </div>
-            <div class="quick-fact">
-              <span>Education</span>
-              <strong>B.E. Mechanical Engg. (Honours in Robotics &amp; Automation) • CGPA 7.16</strong>
-            </div>
-            <div class="quick-fact">
-              <span>Core Stack</span>
-              <strong>Windchill PLM • SolidWorks • Creo • CATIA • NX • ANSYS • Revit MEP</strong>
-            </div>
-            <div class="quick-fact">
-              <span>LinkedIn</span>
-              <a href="https://www.linkedin.com/in/prathameshkonda" target="_blank" rel="noopener">linkedin.com/in/prathameshkonda ↗</a>
-            </div>
-            <div class="quick-fact">
-              <span>Direct Email</span>
-              <a href="mailto:kondaprathamesh@gmail.com">kondaprathamesh@gmail.com</a>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engineering Projects -->
-    <section id="projects" class="bg-alt">
-      <div class="container">
-        <div class="projects-bar">
-          <div class="section-title-block" style="margin-bottom:0;">
-            <div class="section-kicker mono">02 // PORTFOLIO</div>
-            <h2>Engineering Projects</h2>
-            <div class="section-divider"></div>
-          </div>
-          <div class="filters">
-            <button class="filter-btn active" data-filter="all">All Projects (5)</button>
-            <button class="filter-btn" data-filter="research">R&amp;D &amp; FEA</button>
-            <button class="filter-btn" data-filter="mep">HVAC / MEP &amp; BIM</button>
-            <button class="filter-btn" data-filter="cad">CAD &amp; FSAE</button>
-            <button class="filter-btn" data-filter="cfd">CFD Simulation</button>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- Featured Full-Width Card: Capstone -->
-          <article class="project-card featured" data-category="research">
-            <div class="project-thumb" onclick="openProjectModal('capstone')">
-              <span class="thumb-tag mono">FEATURED B.E. CAPSTONE • CORRESPONDING AUTHOR</span>
-              <div class="graphic-banner">
-                <div class="bar-row">
-                  <div class="bar-top"><span>PLA Flexural Peak (ANSYS D790)</span><strong class="mono">84.3 MPa</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-top"><span>PLA Tensile Peak (ANSYS D638)</span><strong class="mono">58.6 MPa</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-top"><span>MWCNT-ABS Flexural Peak (ISO 17025 Lab)</span><strong class="mono">49.9 MPa</strong></div>
-                  <div class="bar-track"><div class="bar-fill gold" style="width:59%"></div></div>
-                </div>
-                <div class="bar-row">
-                  <div class="bar-top"><span>0.1 mm vs 0.3 mm Layer Height Gain</span><strong class="mono">+43.9%</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
-                </div>
-              </div>
-            </div>
-            <div class="project-body">
-              <div>
-                <h3>Automated Dichroic Window System &amp; FDM Process Optimization</h3>
-                <p>Designed an adaptive smart window integrating a novel 4D sandwich-printing fabric-embedding technique with ESP-32 IoT control (180 ms response, 98% success). Compared PLA, ABS, and 1 wt% MWCNT-ABS via ANSYS Explicit Dynamics and 24 ISO/IEC 17025 ASTM D638/D790 lab specimens—validating 500 mm travel, ±2 mm repeatability, and &lt;0.21 mm deformation.</p>
-                <div class="pills mono">
-                  <span class="pill">SolidWorks</span>
-                  <span class="pill">ANSYS FEA</span>
-                  <span class="pill">ASTM D638 / D790</span>
-                  <span class="pill">4D Sandwich Printing</span>
-                  <span class="pill">ESP-32 IoT</span>
-                </div>
-              </div>
-              <div class="card-btns">
-                <button class="btn btn-outline" onclick="openProjectModal('capstone')">Quick View</button>
-                <a class="btn btn-primary" href="?project=capstone" target="_blank" rel="noopener">Open in New Window ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: HVAC / MEP & BIM -->
-          <article class="project-card" data-category="mep">
-            <div class="project-thumb" onclick="openProjectModal('mep')">
-              <span class="thumb-tag mono">BUILDING SERVICES &amp; BIM • DAR &amp; NY ENGINEERS</span>
-              <div class="graphic-banner mep">
-                <div class="mep-grid">
-                  <div class="mep-tile">
-                    <strong>Al Maktoum Int'l Airport (DWC)</strong>
-                    <span>Dubai Aviation Mega-Hub • HVAC/MEP</span>
-                  </div>
-                  <div class="mep-tile">
-                    <strong>Beach &amp; Village Centre, Ph. 2</strong>
-                    <span>Ajman Mixed-Use Coastal • Multi-Zone</span>
-                  </div>
-                  <div class="mep-tile">
-                    <strong>Sealine Waterfront Facility</strong>
-                    <span>Ajman Hospitality • MEP &amp; Loads</span>
-                  </div>
-                  <div class="mep-tile">
-                    <strong>Water Treatment Plants</strong>
-                    <span>Angola Industrial • Mechanical Services</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Large-Scale HVAC / MEP Design &amp; BIM Coordination</h3>
-              <p>ASHRAE-compliant HVAC load calculations (HAP, Trace 3D Plus), Revit MEP 3D modeling, and Navisworks clash detection across aviation, hospitality, industrial, and QSR fit-out projects.</p>
-              <div class="pills mono">
-                <span class="pill">Revit MEP</span>
-                <span class="pill">Navisworks</span>
-                <span class="pill">HAP / Trace 3D+</span>
-                <span class="pill">ASHRAE</span>
-              </div>
-              <div class="card-btns">
-                <button class="btn btn-outline" onclick="openProjectModal('mep')">Quick View</button>
-                <a class="btn btn-primary" href="?project=mep" target="_blank" rel="noopener">Open Window ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: SolidWorks Air Piston-Cylinder -->
-          <article class="project-card" data-category="cad">
-            <div class="project-thumb" onclick="openProjectModal('piston')">
-              <span class="thumb-tag mono">SOLIDWORKS • 100% TOP PERFORMER</span>
-              <img src="assets/piston-assembly-1.jpg" alt="Oscillating Air Piston-Cylinder Assembly" />
-            </div>
-            <div class="project-body">
-              <h3>Oscillating Air Piston-Cylinder CAD &amp; 14-Sheet Drawings</h3>
-              <p>11-part parametric SolidWorks assembly with exploded BOM, multi-view imperial drawings, Details A–C, Section D-D, and Sheet 14 Center of Mass clearance verification.</p>
-              <div class="pills mono">
-                <span class="pill">SolidWorks</span>
-                <span class="pill">11-Part BOM</span>
-                <span class="pill">14 Sheets</span>
-                <span class="pill">GD&amp;T</span>
-              </div>
-              <div class="card-btns">
-                <button class="btn btn-outline" onclick="openProjectModal('piston')">Quick View</button>
-                <a class="btn btn-primary" href="?project=piston" target="_blank" rel="noopener">Open Window ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: Centrifugal Pump CFD -->
-          <article class="project-card" data-category="cfd">
-            <div class="project-thumb" onclick="openProjectModal('pump')">
-              <span class="thumb-tag mono">SIMSCALE • MRF TURBOMACHINERY CFD</span>
-              <img src="assets/pump-mesh.jpg" alt="Centrifugal Pump CFD Mesh Clip in SimScale" />
-            </div>
-            <div class="project-body">
-              <h3>Incompressible CFD Simulation — Centrifugal Pump</h3>
-              <p>3D steady-state water flow simulation in SimScale analyzing internal flow, pressure distributions, and velocity profiles using an MRF rotating impeller domain and boundary-layer inflation.</p>
-              <div class="pills mono">
-                <span class="pill">SimScale CFD</span>
-                <span class="pill">MRF Zone</span>
-                <span class="pill">Meshing</span>
-                <span class="pill">Coursera Verified</span>
-              </div>
-              <div class="card-btns">
-                <button class="btn btn-outline" onclick="openProjectModal('pump')">Quick View</button>
-                <a class="btn btn-primary" href="?project=pump" target="_blank" rel="noopener">Open Window ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 5: Formula SAE Aerodynamics -->
-          <article class="project-card" data-category="cad">
-            <div class="project-thumb" onclick="openProjectModal('fsae')">
-              <span class="thumb-tag mono">FORMULA STUDENT • TEAM MAVERICK</span>
-              <div class="graphic-banner fsae">
-                <div class="mep-grid">
-                  <div class="mep-tile">
-                    <strong>Aerodynamic Bodywork</strong>
-                    <span>Fluid Dynamics &amp; Surface CAD</span>
-                  </div>
-                  <div class="mep-tile">
-                    <strong>Drag &amp; Downforce</strong>
-                    <span>Track-Focused Aero Optimization</span>
-                  </div>
-                  <div class="mep-tile">
-                    <strong>Composite Layup</strong>
-                    <span>Lightweight Rapid Fabrication</span>
-                  </div>
-                  <div class="mep-tile">
-                    <strong>1+ Year Tenure</strong>
-                    <span>Multidisciplinary FSAE Team</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Formula SAE Aerodynamic Bodywork &amp; Composite Fabrication</h3>
-              <p>Engineered lightweight aerodynamic bodywork for a Formula Student race car targeting drag reduction and downforce optimization, fabricated hands-on in composite materials under competition timelines.</p>
-              <div class="pills mono">
-                <span class="pill">Formula SAE</span>
-                <span class="pill">Aerodynamics</span>
-                <span class="pill">Composites</span>
-                <span class="pill">DFMA</span>
-              </div>
-              <div class="card-btns">
-                <button class="btn btn-outline" onclick="openProjectModal('fsae')">Quick View</button>
-                <a class="btn btn-primary" href="?project=fsae" target="_blank" rel="noopener">Open Window ↗</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Education Timeline -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-title-block">
-          <div class="section-kicker mono">03 // CAREER &amp; ACADEMICS</div>
-          <h2>Experience &amp; Education</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <h3 class="timeline-group-title">Professional Experience</h3>
-        <div class="timeline-list">
-
-          <!-- PTC (Current Role) -->
-          <div class="timeline-card current">
-            <div class="timeline-left">
-              <div class="timeline-date mono">NOV 2026 – PRESENT</div>
-              <div class="timeline-org">PTC</div>
-              <div class="timeline-loc">Pune, Maharashtra, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Product Analyst (PLM &amp; Technical Support)</h3>
-              <ul>
-                <li>Provide technical support for PTC's enterprise PLM solutions, specializing in <strong>Windchill Workgroup Manager (WGM)</strong> and multi-CAD/PLM integration environments.</li>
-                <li>Investigate complex customer-reported issues and guide global customers and partners on configuration, CAD-PLM integration, troubleshooting, and best practices.</li>
-                <li>Manage cases against service level objectives (SLOs) and Quality Management Procedures (QMPs); author and publish reusable knowledge articles and recommend product enhancements with global engineering teams.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Dar -->
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">DEC 2025 – OCT 2026</div>
-              <div class="timeline-org">Dar Al-Handasah (Shair and Partners)</div>
-              <div class="timeline-loc">Pune, Maharashtra, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Mechanical Engineer — Building Services</h3>
-              <ul>
-                <li>Designed HVAC systems for large commercial, institutional, and infrastructure projects across Africa and the Middle East; performed psychrometric load calculations and energy validation in <strong>HAP</strong> and <strong>Trace 3D Plus</strong>.</li>
-                <li>Built coordinated 3D MEP models in <strong>Revit MEP</strong> with <strong>Navisworks</strong> clash detection (LOD compliant); produced AutoCAD drawings, schematics, and equipment schedules per ASHRAE standards.</li>
-                <li>Supported Plumbing and Firefighting design documentation while coordinating across architectural, structural, and electrical teams.</li>
-              </ul>
-              <div class="sub-projects">
-                <strong>Key Projects:</strong> Al Maktoum International Airport (IATA: DWC, Dubai) • Beach &amp; Village Centre Phase 2 (Ajman) • Sealine Waterfront Hospitality (Ajman) • Water Treatment Plants (Angola).
-              </div>
-            </div>
-          </div>
-
-          <!-- NY Engineers -->
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">SEP 2025 – DEC 2025</div>
-              <div class="timeline-org">NY Engineers (NYEI Design Services)</div>
-              <div class="timeline-loc">Pune, Maharashtra, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Graduate Engineer Trainee &amp; HVAC Design Intern</h3>
-              <ul>
-                <li>Executed ASHRAE-compliant HVAC load calculations, duct sizing, and equipment selection for commercial fit-outs.</li>
-                <li>Developed detailed 2D <strong>AutoCAD MEP</strong> layouts, schematics, design reports, and equipment schedules.</li>
-              </ul>
-              <div class="sub-projects">
-                <strong>Key Project:</strong> Dunkin' Donuts and quick-service restaurant franchise fit-outs — complete HVAC design packages and duct layouts.
-              </div>
-            </div>
-          </div>
-
-          <!-- Tsubaki -->
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">JUL 2025 – AUG 2025</div>
-              <div class="timeline-org">Tsubaki Conveyor Systems India Pvt. Ltd.</div>
-              <div class="timeline-loc">Pune, Maharashtra, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Graduate Engineer Trainee — Mechanical Systems</h3>
-              <ul>
-                <li>Supervised on-site erection and commissioning of industrial conveying equipment at customer facilities.</li>
-                <li>Resolved on-site mechanical and operational issues and prepared technical handover documentation for customer records.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Belrise -->
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">FEB 2024 – APR 2024</div>
-              <div class="timeline-org">Belrise Industries (formerly Badve Engineering)</div>
-              <div class="timeline-loc">Pune, Maharashtra, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Student Intern — R&amp;D / Product Design</h3>
-              <ul>
-                <li>Created and reviewed CAD models and manufacturing drawings for automotive structural components within the R&amp;D team.</li>
-                <li>Applied <strong>DFMA, GD&amp;T, and design feasibility</strong> reviews to support concept-to-prototype validation with senior engineers.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Sandvik -->
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">DEC 2023 – FEB 2024</div>
-              <div class="timeline-org">Sandvik Coromant</div>
-              <div class="timeline-loc">Pune / Pimpri-Chinchwad, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Student Intern — Engineering Change Management (PLM)</h3>
-              <ul>
-                <li>Processed <strong>Engineering Change Orders (ECOs)</strong> and technical documentation updates in a global PLM environment.</li>
-                <li>Built <strong>Power BI dashboards</strong> to track ECO workflow bottlenecks and proposed a phased automation roadmap for engineering change control.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Team Maverick -->
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">DEC 2021 – DEC 2022</div>
-              <div class="timeline-org">Team Maverick (Formula Student / FSAE)</div>
-              <div class="timeline-loc">Pune, Maharashtra, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Technical Team Member — Aerodynamics &amp; Composites</h3>
-              <ul>
-                <li>Designed aerodynamic bodywork for a Formula Student race car targeting drag reduction and downforce optimization.</li>
-                <li>Manufactured bodywork components using composite materials and rapid fabrication techniques under competition constraints.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
-        <h3 class="timeline-group-title">Education</h3>
-        <div class="timeline-list">
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">JUL 2021 – JUL 2025</div>
-              <div class="timeline-org">Savitribai Phule Pune University (SPPU)</div>
-              <div class="timeline-loc">PVG's COET • Pune, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>B.E. Mechanical Engineering (Honours in Robotics &amp; Automation)</h3>
-              <p><strong>Academic Standing:</strong> CGPA <strong>7.16 / 10.0</strong> • Honours specialization in Robotics &amp; Automation.</p>
-              <p><strong>B.E. Capstone (Jul 2024 – Jun 2025):</strong> Corresponding author on <em>Design and Development of an Automated Dichroic Window System Using FDM 3D Printing and IoT Control</em> (ANSYS Explicit Dynamics + ISO/IEC 17025 ASTM testing).</p>
-            </div>
-          </div>
-
-          <div class="timeline-card">
-            <div class="timeline-left">
-              <div class="timeline-date mono">2014 – 2021</div>
-              <div class="timeline-org">Maharashtra State Board (MSBSHSE)</div>
-              <div class="timeline-loc">Pune, Maharashtra, India</div>
-            </div>
-            <div class="timeline-right">
-              <h3>Higher Secondary Certificate (HSC, 2019–2021) &amp; SSC (2014–2019)</h3>
-              <p>Completed foundational science, mathematics, and technical coursework in Pune, Maharashtra.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6-Category Technical Skills Matrix -->
-    <section id="skills" class="bg-alt">
-      <div class="container">
-        <div class="section-title-block">
-          <div class="section-kicker mono">04 // CAPABILITIES</div>
-          <h2>Technical Skills</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="skills-matrix">
-          <div class="skill-box">
-            <h3 class="mono">PLM &amp; Technical Support</h3>
-            <ul>
-              <li>Windchill Workgroup Manager (WGM)</li>
-              <li>CAD-PLM Integration &amp; Troubleshooting</li>
-              <li>Global PLM / ECO Management</li>
-              <li>Case Management (SLOs &amp; QMPs)</li>
-              <li>Knowledge Base Authoring &amp; RFIs</li>
-            </ul>
-          </div>
-          <div class="skill-box">
-            <h3 class="mono">Multi-CAD &amp; 3D Modelling</h3>
-            <ul>
-              <li>SolidWorks &amp; PTC Creo</li>
-              <li>CATIA V5 &amp; Siemens NX</li>
-              <li>Fusion 360 &amp; AutoCAD / AutoCAD MEP</li>
-              <li>Revit MEP (3D Multi-Discipline)</li>
-              <li>Multi-Sheet Drawings &amp; Exploded BOMs</li>
-            </ul>
-          </div>
-          <div class="skill-box">
-            <h3 class="mono">Simulation (FEA &amp; CFD)</h3>
-            <ul>
-              <li>ANSYS (Static Structural, Thermal, Explicit FEA)</li>
-              <li>CFD — ANSYS Fluent &amp; SimScale Cloud</li>
-              <li>MRF Rotating Zones &amp; Inflation Meshing</li>
-              <li>Structural &amp; Aerodynamic Optimization</li>
-              <li>Simulation-to-Lab Correlation</li>
-            </ul>
-          </div>
-          <div class="skill-box">
-            <h3 class="mono">Design Engg. &amp; Prototyping</h3>
-            <ul>
-              <li>DFMA, GD&amp;T &amp; Tolerance Analysis</li>
-              <li>FDM 3D Printing &amp; 4D Sandwich Fabrication</li>
-              <li>Composite Manufacturing (Formula SAE)</li>
-              <li>ASTM D638 Tensile &amp; D790 Flexural Testing</li>
-              <li>Equipment Erection &amp; Site Commissioning</li>
-            </ul>
-          </div>
-          <div class="skill-box">
-            <h3 class="mono">HVAC / MEP &amp; BIM</h3>
-            <ul>
-              <li>HVAC Design &amp; Psychrometric Loads</li>
-              <li>HAP (Hourly Analysis Program) &amp; Trace 3D Plus</li>
-              <li>Navisworks Clash Detection &amp; LOD Compliance</li>
-              <li>ASHRAE Standards &amp; Duct Sizing</li>
-              <li>Plumbing &amp; Firefighting Support</li>
-            </ul>
-          </div>
-          <div class="skill-box">
-            <h3 class="mono">Analytics, IoT &amp; Sustainability</h3>
-            <ul>
-              <li>Power BI (ECO Workflow Dashboards)</li>
-              <li>ESP-32, Arduino IDE &amp; L298N Motor Control</li>
-              <li>Sustainable Engineering &amp; Energy Efficiency</li>
-              <li>Embodied Carbon (CO₂e) Assessment</li>
-              <li>Technical Documentation &amp; Schedules</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications & Interests -->
-    <section id="awards">
-      <div class="container">
-        <div class="section-title-block">
-          <div class="section-kicker mono">05 // CREDENTIALS &amp; INTERESTS</div>
-          <h2>Certifications &amp; Interests</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="split-grid">
-          <div class="panel-card">
-            <h3>Verified Certifications</h3>
-
-            <div class="award-item">
-              <strong>SOLIDWORKS (CSWA-Equivalent) — Top Performer (100% Score)</strong>
-              <div class="award-meta mono">INTERNSHALA TRAININGS</div>
-              <p>Awarded Top Performer status for full parametric modeling, mating, and 14-sheet manufacturing drawings of the Oscillating Air Piston-Cylinder Assembly.</p>
-            </div>
-
-            <div class="award-item">
-              <strong>CFD Simulation Through a Centrifugal Pump</strong>
-              <div class="award-meta mono">COURSERA PROJECT NETWORK • AUG 28, 2024</div>
-              <p>Incompressible turbomachinery simulation with MRF rotating domain and inflated meshes in SimScale (Instructor: Jousef Murad).</p>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a href="https://coursera.org/verify/X23AMEI9P8RY" class="btn btn-outline" style="padding:6px 12px; font-size:0.78rem;" target="_blank" rel="noopener">Verify Online ↗</a>
-                <a href="assets/docs/Coursera_Centrifugal_Pump_Certificate.pdf" class="btn btn-outline" style="padding:6px 12px; font-size:0.78rem;" target="_blank" rel="noopener">Certificate PDF</a>
-              </div>
-            </div>
-
-            <div class="award-item">
-              <strong>Additional Engineering &amp; Industry Credentials</strong>
-              <div class="award-meta mono">CAD • BIM • MANUFACTURING • STRATEGY • SUSTAINABILITY</div>
-              <p>CATIA Basics • Revit MEP Essentials • Computer Integrated Manufacturing • Entrepreneurship &amp; IP Strategy • Sustainability Training (Dar).</p>
-            </div>
-          </div>
-
-          <div class="panel-card">
-            <h3>Engineering &amp; Technical Interests</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:18px;">
-              Fields and engineering themes I actively build and explore:
-            </p>
-            <div class="interest-tags">
-              <span class="interest-tag">Enterprise PLM &amp; CAD Integration</span>
-              <span class="interest-tag">Product Design &amp; DFMA</span>
-              <span class="interest-tag">Robotics &amp; Automation</span>
-              <span class="interest-tag">Motorsport &amp; Aerodynamics</span>
-              <span class="interest-tag">3D / 4D Additive Mfg</span>
-              <span class="interest-tag">Sustainable Building Systems</span>
-              <span class="interest-tag">Turbomachinery &amp; CFD</span>
-              <span class="interest-tag">BIM &amp; Workflow Analytics</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="bg-alt">
-      <div class="container">
-        <div class="contact-wrap">
-          <div class="section-kicker mono">06 // GET IN TOUCH</div>
-          <h2>Please feel free to reach out!</h2>
-          <p>
-            Happy to connect on CAD/PLM environments, Mechanical &amp; Product Design, FEA/CFD simulation, HVAC/MEP &amp; BIM, or Sustainable Engineering.
-          </p>
-          <div class="contact-btns">
-            <a href="mailto:kondaprathamesh@gmail.com" class="btn btn-primary">kondaprathamesh@gmail.com</a>
-            <button class="btn btn-outline" id="copyEmailBtn">Copy Email</button>
-            <a href="https://www.linkedin.com/in/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://github.com/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="assets/docs/Prathamesh_Konda_Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">Resume PDF</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© <span id="year"></span> Prathamesh Ravindra Konda • Mechanical Engineering Portfolio</p>
-    </div>
-  </footer>
-
-  <!-- Interactive Modal Window -->
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-    <div class="modal-window" id="modalContent"></div>
+<header>
+ <div class="wrap nav">
+  <a href="index.html" class="brand">Prathamesh Konda</a>
+  <ul class="links" id="links">
+   <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#credentials">Credentials</a></li>
+  </ul>
+  <div class="nav-r">
+   <button class="btn ib" id="theme" aria-label="Switch theme">☾</button>
+   <a class="btn p" href="assets/docs/Prathamesh_Konda_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+   <button class="btn ib menu" id="menuBtn" aria-label="Open menu">☰</button>
   </div>
+ </div>
+ <nav class="mm" id="mm"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a></nav>
+</header>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close zoom">×</button>
-    <img src="" alt="Expanded preview" id="lightboxImg" />
+<main id="solo"><div class="wrap"><div class="modal" id="soloBox"></div></div></main>
+
+<div id="site">
+<div class="hero"><div class="wrap hero-grid">
+ <div>
+  <h1>Prathamesh Konda</h1>
+  <div class="dim mono"><span>PLM</span><i></i><span>CAD</span><i></i><span>CAE</span></div>
+  <p class="lead">Mechanical engineer and <strong>Product Analyst at PTC</strong>. I support Windchill Workgroup Manager and enterprise CAD/PLM environments, with a background in HVAC/MEP design, simulation and Formula SAE.</p>
+  <div class="cta">
+   <button class="btn p" onclick="openSummary()">Read the 2-minute summary</button>
+   <a class="btn" href="#projects">See projects</a>
+   <a class="btn" href="https://www.linkedin.com/in/prathameshkonda" target="_blank" rel="noopener">LinkedIn</a>
   </div>
+ </div>
+ <aside class="tb mono" aria-label="Profile at a glance">
+  <div class="tb-top"><img src="assets/profile.png" alt="Prathamesh Ravindra Konda"><div><b>Prathamesh Konda</b><span>Product Analyst, PTC</span></div></div>
+  <div class="tb-row"><span>Focus</span><b>Windchill WGM, CAD/PLM</b></div>
+  <div class="tb-row"><span>Degree</span><b>B.E. Mechanical (Hons. Robotics &amp; Automation)</b></div>
+  <div class="tb-row"><span>University</span><b>SPPU, PVG's COET</b></div>
+  <div class="tb-row"><span>Location</span><b>Pune, India</b></div>
+  <div class="tb-row"><span>Tools</span><b>Creo, SolidWorks, CATIA, NX, ANSYS, Revit MEP</b></div>
+ </aside>
+</div></div>
 
-  <div class="toast" id="toast">Email copied to clipboard</div>
+<section id="about"><div class="wrap">
+ <div class="sh"><h2>About</h2></div>
+ <div class="about">
+  <div>
+   <p>I am a <strong>Product Analyst at PTC</strong> in Pune. I hold a B.E. in Mechanical Engineering with <strong>Honours in Robotics &amp; Automation</strong> from Savitribai Phule Pune University. At PTC I specialise in <strong>Windchill Workgroup Manager</strong> and multi-CAD/PLM integration: troubleshooting and configuration for global customers and partners, and reusable knowledge articles.</p>
+   <p>Before PTC, I worked on building-services engineering at <strong>Dar Al-Handasah</strong> and <strong>NY Engineers</strong>: ASHRAE-compliant HVAC/MEP design, HAP and Trace 3D Plus load calculations, and Revit MEP / Navisworks coordination on projects including <strong>Al Maktoum International Airport</strong> in Dubai.</p>
+   <p>My foundation also spans <strong>ECO analytics and Power BI</strong> at Sandvik Coromant, <strong>DFMA and GD&amp;T</strong> at Belrise Industries, conveyor commissioning at Tsubaki, and composite aero bodywork with Team Maverick.</p>
+  </div>
+  <aside class="facts">
+   <div><span>Current role</span><strong>Product Analyst, PTC</strong></div>
+   <div><span>Education</span><strong>B.E. Mechanical, CGPA 7.16 / 10</strong></div>
+   <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/prathameshkonda" target="_blank" rel="noopener">prathameshkonda</a></div>
+   <div><span>Email</span><a href="mailto:kondaprathamesh@gmail.com">kondaprathamesh@gmail.com</a></div>
+  </aside>
+ </div>
+</div></section>
 
-  <script>
-    const PROJECTS = {
-      capstone: {
-        id: 'capstone',
-        tag: 'B.E. CAPSTONE (JUL 2024 – JUN 2025) • CORRESPONDING AUTHOR',
-        title: 'Automated Dichroic Window System Using FDM 3D Printing & IoT Control',
-        subtitle: 'Co-authored with Ayush R. Patil & Aditya M. Kulkarni at PVG’s COET, Pune. Integrates 4D sandwich printing, ANSYS Explicit Dynamics, ISO/IEC 17025 lab validation, and ESP-32 automation.',
-        kpis: [
-          { val: '+40.5% / +67%', label: 'PLA vs. ABS Simulated Tensile / Flexural' },
-          { val: '44% Influence', label: 'Layer Height Effect (0.1 mm = +43.9%)' },
-          { val: '0.45x – 0.60x', label: 'Empirical FEA-to-FDM Correction Factors' },
-          { val: '180 ± 30 ms', label: 'ESP-32 IoT Response (98% Success)' }
-        ],
-        overview: [
-          '<strong>Iterative CAD &amp; 4D Sandwich Printing:</strong> Refined 3 SolidWorks iterations (516.39 × 20.00 × 10.00 mm, ±0.25 mm mounting slots) and embedded pre-tensioned fabric at 50% print height to achieve repeatable curvature (±3% over 100 cycles) without extra actuators.',
-          '<strong>ANSYS Explicit Dynamics:</strong> Simulated ASTM D638 Type IV tensile (PLA 58.6 MPa vs. ABS 41.7 MPa) and ASTM D790 3-point flexural (PLA 84.3 MPa vs. ABS 50.5 MPa) loading (~15,000 tetrahedral elements).',
-          '<strong>ISO/IEC 17025 Physical Testing:</strong> Tested 6 tensile and 18 flexural 1% MWCNT-ABS specimens on an Instron 5969 (50 kN) at Dutech Laboratory India Pvt. Ltd., quantifying the 45–55% FDM knock-down vs. bulk simulations.',
-          '<strong>ESP-32 IoT &amp; Sustainability:</strong> Validated 500 mm travel, ±2 mm repeatability, &lt;0.21 mm structural deformation, 15 m Wi-Fi range, and ~50% lower embodied carbon with bio-based PLA (~3.75 vs. ~7.5 kg CO₂e per window unit).'
-        ],
-        specs: [
-          ['PLA Tensile (ANSYS D638)', '58.6 MPa', 'Strain 0.051 • Brittle Fracture'],
-          ['ABS Tensile (ANSYS D638)', '41.7 MPa', 'Strain 0.078 • Ductile Necking'],
-          ['1% MWCNT-ABS Tensile (Lab)', '20.49 ± 0.82 MPa', 'CV 4.0% • 45.6% of Bulk ABS'],
-          ['PLA Flexural (ANSYS D790)', '84.3 MPa', 'Frame Deflection <0.21 mm'],
-          ['1% MWCNT-ABS Flexural (Lab)', '41.35 MPa Avg (49.92 Max)', '0.1 mm = 44.41 MPa vs. 0.3 mm = 30.86 MPa'],
-          ['Infill Optimization (DOE)', '60% Optimal (45.68 MPa)', '+1.7% gain to 90% • Saves ~33% print time']
-        ],
-        gallery: [],
-        links: [
-          { label: 'Open Research Manuscript (PDF)', href: 'assets/docs/Research_Paper.pdf', primary: true }
-        ],
-        note: 'Ensure Research_Paper.pdf is uploaded inside assets/docs/ on GitHub to open the 21-page manuscript.'
-      },
-      mep: {
-        id: 'mep',
-        tag: 'BUILDING SERVICES & BIM • DAR AL-HANDASAH & NY ENGINEERS',
-        title: 'Large-Scale HVAC / MEP Design & BIM Coordination Portfolio',
-        subtitle: 'Commercial, aviation, hospitality, and industrial MEP engineering across Dubai, Ajman, Angola, and QSR franchise fit-outs using Revit MEP, Navisworks, AutoCAD MEP, HAP, and Trace 3D Plus.',
-        kpis: [
-          { val: 'DWC Airport', label: 'Al Maktoum Int\'l Aviation Mega-Hub' },
-          { val: 'Middle East & Africa', label: 'Dubai, Ajman & Angola Infrastructure' },
-          { val: 'Revit + Navisworks', label: '3D BIM & Multi-Discipline Clashes' },
-          { val: 'ASHRAE Compliant', label: 'HAP & Trace 3D+ Load Calculations' }
-        ],
-        overview: [
-          '<strong>Al Maktoum International Airport (IATA: DWC), Dubai (Dar):</strong> Contributed to HVAC and MEP building-services design for Dubai\'s secondary airport and future aviation mega-hub, maintaining ASHRAE compliance and cross-discipline LOD coordination.',
-          '<strong>Beach &amp; Village Centre Phase 2 &amp; Sealine, Ajman (Dar):</strong> Executed multi-zone HVAC design, psychrometric load analysis, and MEP coordination for coastal mixed-use and waterfront hospitality facilities.',
-          '<strong>Water Treatment Plants, Angola (Dar):</strong> Supported mechanical building-services design, equipment selection, and technical schedules for industrial water infrastructure.',
-          '<strong>Dunkin\' Donuts &amp; Franchise Fit-Outs (NY Engineers):</strong> Delivered ASHRAE-compliant HVAC load calculations, 2D AutoCAD duct layouts, equipment schedules, and design reports for quick-service commercial outlets.'
-        ],
-        specs: [
-          ['BIM & Coordination', 'Revit MEP, Navisworks, AutoCAD MEP', '3D modeling, clash detection, LOD & RFI management'],
-          ['Thermal & Load Tools', 'HAP & Trace 3D Plus', 'Psychrometric calculations & energy performance validation'],
-          ['Standards & Systems', 'ASHRAE & Regional Codes', 'HVAC primary design; Plumbing & Firefighting support'],
-          ['Deliverables', 'Drawings, Schematics & Schedules', 'Client-ready documentation (models NDA-protected)']
-        ],
-        gallery: [],
-        links: [
-          { label: 'View Full Resume (PDF)', href: 'assets/docs/Prathamesh_Konda_Resume.pdf', primary: true },
-          { label: 'LinkedIn Profile ↗', href: 'https://www.linkedin.com/in/prathameshkonda', primary: false }
-        ],
-        note: 'Client BIM models and construction drawings for Dar Al-Handasah and NY Engineers are confidential/NDA-protected and therefore summarized technically.'
-      },
-      piston: {
-        id: 'piston',
-        tag: 'SOLIDWORKS CAD & DRAFTING • 100% TOP PERFORMER',
-        title: 'Oscillating Air Piston-Cylinder Assembly & 14-Sheet Drawing Package',
-        subtitle: 'Complete parametric 3D modeling, kinematic assembly mating, Center of Mass verification, and manufacturing-ready imperial orthographic drawings in SolidWorks.',
-        kpis: [
-          { val: '11 Parts', label: 'Complete Parametric BOM & Exploded View' },
-          { val: '14 Sheets', label: 'Orthographics, Details A–C & Section D-D' },
-          { val: '0.070" / 0.050"', label: 'Verified Critical Assembly Clearances' },
-          { val: '7° Tilt', label: 'Sheet 14 Center of Mass Arrangement' }
-        ],
-        overview: [
-          '<strong>11-Component Mechanism:</strong> Parametrically modeled Base, Connecting Bolt, Shaft Wheel, Small Bar, Big Bar, Cylinder, Main Body, Holder, Piston, Fly Wheel, and Bolt.',
-          '<strong>14-Sheet Manufacturing Package:</strong> Sheets 1–2 present the shaded assembly, exploded ballooned view, and full BOM; Sheets 3–13 detail every component in imperial units including Detail A (Base), Detail B (Big Bar), Detail C (Main Body), and Section D-D (Holder).',
-          '<strong>Mass &amp; Clearance Validation:</strong> Sheet 14 defines the assembly coordinate system (X, Y, Z), 7° cylinder tilt angle, and verified 0.070" and 0.050" clearances.'
-        ],
-        specs: [
-          ['CAD Platform', 'SolidWorks (CSWA-Equivalent)', 'Native .SLDPRT & .SLDASM Files'],
-          ['Drawing Package', '14 Sheets (Imperial)', 'Orthographics, Details A–C, Section D-D'],
-          ['Assembly Verification', 'Center of Mass Study', '7° Cylinder Tilt • 0.070" & 0.050" Clearances'],
-          ['Credential', 'Internshala SolidWorks', '100% Score / Top Performer']
-        ],
-        gallery: [
-          { src: 'assets/piston-assembly-1.jpg', caption: 'Isometric Shaded Assembly Render — Oscillating Air Piston-Cylinder' },
-          { src: 'assets/piston-assembly-2.jpg', caption: 'Alternate Isometric Render — Flywheel, Linkage & Chamfered Base' }
-        ],
-        links: [
-          { label: 'Download Native CAD (.ZIP)', href: 'assets/cad/Air-Piston-Cylinder_CAD.zip', primary: true, download: true },
-          { label: 'View 14-Sheet Drawings (PDF)', href: 'assets/docs/SolidWorks_Project_Drawings.pdf', primary: false }
-        ],
-        note: 'Ensure SolidWorks_Project_Drawings.pdf is uploaded inside assets/docs/ on GitHub to enable the Drawings PDF button.'
-      },
-      pump: {
-        id: 'pump',
-        tag: 'COMPUTATIONAL FLUID DYNAMICS • SIMSCALE',
-        title: 'Incompressible CFD Simulation Through a Centrifugal Pump',
-        subtitle: '3D steady-state incompressible water flow simulation in SimScale using a Multiple Reference Frame (MRF) rotating impeller zone and wall boundary-layer meshing.',
-        kpis: [
-          { val: 'MRF Zone', label: 'Rotating Impeller Domain Modeling' },
-          { val: '56 Wall Faces', label: 'Volute & Pipe No-Slip Boundaries' },
-          { val: 'Mesh 3 + Clip', label: 'Inflated Layers + Local Refinement' },
-          { val: 'Public Live', label: 'Inspectable in SimScale Workbench' }
-        ],
-        overview: [
-          '<strong>Physics &amp; Boundaries:</strong> Configured steady-state incompressible water flow with Velocity Inlet 1, Pressure Outlet 2, and 56 wall faces across the volute casing and suction/discharge piping.',
-          '<strong>MRF Rotating Impeller:</strong> Modeled impeller rotation via a Multiple Reference Frame (MRF) zone to analyze internal flow, pressure distributions, and velocity profiles.',
-          '<strong>Volumetric Mesh Quality:</strong> Generated Mesh 3 combining boundary-layer inflation along walls with local element size refinement around the impeller, verified via Mesh Clip 1.'
-        ],
-        specs: [
-          ['CFD Platform', 'SimScale Workbench', 'Public Live Project'],
-          ['Fluid & Analysis', 'Water • Incompressible', 'Steady-State with MRF Rotating Zone'],
-          ['Boundary Conditions', 'Velocity Inlet 1 / Pressure Outlet 2', '56 No-Slip Wall Faces'],
-          ['Certification', 'Coursera Project Network', 'Aug 28, 2024 • Instructor: Jousef Murad']
-        ],
-        gallery: [
-          { src: 'assets/pump-mesh.jpg', caption: 'Volumetric CFD Mesh (Mesh 3) — Cross-Sectional Mesh Clip 1' },
-          { src: 'assets/pump-setup.jpg', caption: 'SimScale Workbench — MRF Rotating Zone & Setup Tree' },
-          { src: 'assets/pump-geometry.jpg', caption: 'Boundary Condition Assignments (Inlet, Outlet, 56 Walls)' }
-        ],
-        links: [
-          { label: 'Open Live SimScale Project ↗', href: 'https://www.simscale.com/workbench/?pid=1527051713823831085', primary: true },
-          { label: 'Verify Coursera Certificate ↗', href: 'https://coursera.org/verify/X23AMEI9P8RY', primary: false },
-          { label: 'Open Certificate PDF', href: 'assets/docs/Coursera_Centrifugal_Pump_Certificate.pdf', primary: false }
-        ]
-      },
-      fsae: {
-        id: 'fsae',
-        tag: 'FORMULA STUDENT (FSAE) • TEAM MAVERICK (DEC 2021 – DEC 2022)',
-        title: 'Formula SAE Aerodynamic Bodywork & Composite Fabrication',
-        subtitle: 'Technical Team Member on Team Maverick designing race-car aerodynamic bodywork for drag reduction and downforce optimization, followed by hands-on composite fabrication.',
-        kpis: [
-          { val: 'Aero Design', label: 'Drag Reduction & Downforce Focus' },
-          { val: 'Composites', label: 'Hands-On Lightweight Fabrication' },
-          { val: '13 Months', label: 'Full FSAE Design-Build Cycle' },
-          { val: 'Cross-Team', label: 'Chassis & Packaging Integration' }
-        ],
-        overview: [
-          '<strong>Aerodynamic Bodywork Design:</strong> Applied fluid dynamics principles and 3D surfacing/CAD to design race-car bodywork profiles targeting aerodynamic drag reduction and improved downforce balance.',
-          '<strong>Composite Manufacturing:</strong> Translated CAD bodywork geometry into physical lightweight race-car panels using composite layup and rapid fabrication methods.',
-          '<strong>Multidisciplinary Integration:</strong> Coordinated closely with chassis, powertrain, and packaging sub-teams to meet Formula Student competition rules, weight targets, and tight manufacturing timelines.'
-        ],
-        specs: [
-          ['Team & Competition', 'Team Maverick (Formula Student)', 'Pune, Maharashtra, India'],
-          ['Role & Tenure', 'Technical Team Member', 'Dec 2021 – Dec 2022'],
-          ['Engineering Focus', 'Aerodynamics & Fluid Dynamics', 'Drag reduction, downforce & chassis fitment'],
-          ['Fabrication', 'Composite Materials', 'Lightweight bodywork & rapid prototyping']
-        ],
-        gallery: [],
-        links: [
-          { label: 'View Full Resume (PDF)', href: 'assets/docs/Prathamesh_Konda_Resume.pdf', primary: true },
-          { label: 'LinkedIn Profile ↗', href: 'https://www.linkedin.com/in/prathameshkonda', primary: false }
-        ]
-      }
-    };
+<section id="experience"><div class="wrap">
+ <div class="sh"><h2>Experience &amp; education</h2></div>
+ <div class="tl" id="jobs"></div>
+ <h3 class="sub">Education</h3>
+ <div class="tl" id="edu"></div>
+</div></section>
 
-    function renderDossier(projectId, isStandalone) {
-      const p = PROJECTS[projectId] || PROJECTS.capstone;
-      const topControls = isStandalone
-        ? `<a href="index.html" class="btn btn-outline">← Return to Portfolio</a>
-           <button class="btn btn-outline" onclick="window.close()">Close Window</button>`
-        : `<a href="?project=${p.id}" target="_blank" rel="noopener" class="btn btn-primary">Open in New Window ↗</a>
-           <button class="btn btn-outline" onclick="closeModal()">Close ✕</button>`;
+<section id="projects"><div class="wrap">
+ <div class="sh"><h2>Projects</h2><p>Open any project for the numbers, specifications, images and files.</p></div>
+ <div class="filters" id="filters">
+  <button class="fb on" data-f="all">All</button><button class="fb" data-f="research">Research &amp; FEA</button><button class="fb" data-f="mep">HVAC / MEP &amp; BIM</button><button class="fb" data-f="cad">CAD &amp; Formula SAE</button><button class="fb" data-f="cfd">CFD</button>
+ </div>
+ <div id="plist"></div>
+</div></section>
 
-      const galleryTab = p.gallery.length
-        ? `<button class="tab-btn" data-tab="gallery">Visual Gallery (${p.gallery.length})</button>`
-        : '';
+<section id="skills"><div class="wrap">
+ <div class="sh"><h2>Skills</h2></div>
+ <div class="sk" id="sk"></div>
+</div></section>
 
-      const galleryHTML = p.gallery.length
-        ? `<div class="gallery-grid">
-            ${p.gallery.map((g) => `
-              <div class="gallery-item">
-                <img src="${g.src}" alt="${g.caption}" data-zoomable />
-                <div class="gallery-caption">${g.caption}</div>
-              </div>
-            `).join('')}
-          </div>`
-        : '';
+<section id="credentials"><div class="wrap two">
+ <div>
+  <div class="sh"><h2>Certifications</h2></div>
+  <div class="cred"><strong>SolidWorks (CSWA-equivalent), Top Performer 100%</strong><small>Internshala Trainings</small><p>Parametric modelling, mating and a 14-sheet drawing package for the Oscillating Air Piston-Cylinder Assembly.</p></div>
+  <div class="cred"><strong>CFD Simulation Through a Centrifugal Pump</strong><small>Coursera Project Network, 28 Aug 2024</small><p>Incompressible turbomachinery CFD with an MRF rotating zone in SimScale.</p><a class="btn" href="https://coursera.org/verify/X23AMEI9P8RY" target="_blank" rel="noopener">Verify online</a><a class="btn" href="assets/docs/Coursera_Centrifugal_Pump_Certificate.pdf" target="_blank" rel="noopener">Certificate PDF</a></div>
+  <div class="cred"><strong>Also completed</strong><p>CATIA Basics, Revit MEP Essentials, Computer Integrated Manufacturing, Entrepreneurship and IP Strategy, Sustainability Training (Dar).</p></div>
+ </div>
+ <div>
+  <div class="sh"><h2>Interests</h2></div>
+  <div class="int"><span>Enterprise PLM</span><span>CAD integration</span><span>Product design &amp; DFMA</span><span>Robotics &amp; automation</span><span>Motorsport aerodynamics</span><span>Additive manufacturing</span><span>Sustainable buildings</span><span>Turbomachinery &amp; CFD</span></div>
+ </div>
+</div></section>
 
-      return `
-        <div class="dossier-topbar">
-          <span class="mono" style="font-size:0.76rem; color:var(--accent); font-weight:600;">${p.tag}</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">${topControls}</div>
-        </div>
-        <div class="dossier-body">
-          <h2>${p.title}</h2>
-          <p class="dossier-sub">${p.subtitle}</p>
-          <div class="dossier-kpis">
-            ${p.kpis.map((k) => `<div class="d-kpi"><strong class="mono">${k.val}</strong><span>${k.label}</span></div>`).join('')}
-          </div>
+<section class="contact" id="contact"><div class="wrap">
+ <h2>Let's talk engineering.</h2>
+ <p>Happy to connect about CAD/PLM environments, product design, FEA/CFD simulation, HVAC/MEP and BIM, or sustainable engineering.</p>
+ <div class="cta">
+  <a class="btn p" href="mailto:kondaprathamesh@gmail.com">kondaprathamesh@gmail.com</a>
+  <button class="btn" id="copy">Copy email</button>
+  <a class="btn" href="https://www.linkedin.com/in/prathameshkonda" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="https://github.com/prathameshkonda" target="_blank" rel="noopener">GitHub</a>
+ </div>
+</div></section>
+</div>
 
-          <div class="tab-bar">
-            <button class="tab-btn active" data-tab="overview">Engineering Overview</button>
-            <button class="tab-btn" data-tab="specs">Specifications &amp; Data</button>
-            ${galleryTab}
-            <button class="tab-btn" data-tab="docs">Files &amp; Links</button>
-          </div>
+<footer><div class="wrap">© <span id="yr"></span> Prathamesh Ravindra Konda</div></footer>
+<div class="bd" id="bd"><div class="modal" id="modal"></div></div>
+<div class="lb" id="lb"><img id="lbi" alt="Expanded preview"></div>
+<div class="toast" id="toast">Email copied</div>
 
-          <div class="tab-pane active" data-pane="overview">
-            <ul class="detail-list">${p.overview.map((x) => `<li>${x}</li>`).join('')}</ul>
-          </div>
-
-          <div class="tab-pane" data-pane="specs">
-            <table class="data-table">
-              <thead><tr><th>Metric / Parameter</th><th>Value</th><th>Notes</th></tr></thead>
-              <tbody>${p.specs.map((r) => `<tr><td>${r[0]}</td><td class="mono"><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
-            </table>
-          </div>
-
-          ${p.gallery.length ? `<div class="tab-pane" data-pane="gallery">${galleryHTML}</div>` : ''}
-
-          <div class="tab-pane" data-pane="docs">
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-              ${p.links.map((l) => `<a href="${l.href}" class="btn ${l.primary ? 'btn-primary' : 'btn-outline'}" target="_blank" rel="noopener" ${l.download ? 'download' : ''}>${l.label}</a>`).join('')}
-            </div>
-            ${p.note ? `<p style="font-size:0.8rem; color:var(--text-muted);">${p.note}</p>` : ''}
-          </div>
-        </div>
-      `;
-    }
-
-    function wireTabsAndZoom(container) {
-      const btns = container.querySelectorAll('.tab-btn');
-      const panes = container.querySelectorAll('.tab-pane');
-      btns.forEach((b) => {
-        b.addEventListener('click', () => {
-          btns.forEach((x) => x.classList.remove('active'));
-          panes.forEach((x) => x.classList.remove('active'));
-          b.classList.add('active');
-          const target = container.querySelector(`.tab-pane[data-pane="${b.dataset.tab}"]`);
-          if (target) target.classList.add('active');
-        });
-      });
-      container.querySelectorAll('[data-zoomable]').forEach((img) => {
-        img.addEventListener('click', () => {
-          document.getElementById('lightboxImg').src = img.src;
-          document.getElementById('lightbox').classList.add('open');
-        });
-      });
-    }
-
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const modalContent = document.getElementById('modalContent');
-
-    window.openProjectModal = function (id) {
-      modalContent.innerHTML = renderDossier(id, false);
-      wireTabsAndZoom(modalContent);
-      modalBackdrop.classList.add('open');
-      modalBackdrop.setAttribute('aria-hidden', 'false');
-    };
-
-    window.openSummaryModal = function () {
-      modalContent.innerHTML = `
-        <div class="dossier-topbar">
-          <span class="mono" style="font-size:0.78rem; color:var(--accent); font-weight:600;">2-MINUTE EXECUTIVE SUMMARY</span>
-          <button class="btn btn-outline" onclick="closeModal()">Close ✕</button>
-        </div>
-        <div class="dossier-body">
-          <h2>Prathamesh Konda — At a Glance</h2>
-          <p class="dossier-sub">Product Analyst at PTC (Windchill WGM &amp; CAD/PLM) • B.E. Mechanical Engineering (Honours in Robotics &amp; Automation, SPPU 2021–2025, CGPA 7.16).</p>
-          <ul class="detail-list" style="margin-bottom:22px;">
-            <li><strong>Enterprise CAD/PLM Support (PTC, Nov 2026 – Present):</strong> Technical support for Windchill Workgroup Manager (WGM), CAD-PLM troubleshooting, SLO/QMP case management, and knowledge authoring across global teams.</li>
-            <li><strong>Building Services &amp; BIM (Dar &amp; NY Engineers):</strong> ASHRAE-compliant HVAC/MEP design, HAP/Trace 3D Plus loads, Revit MEP modeling, and Navisworks clash detection for Al Maktoum International Airport (DWC), Ajman coastal developments, Angola Water Treatment Plants, and QSR fit-outs.</li>
-            <li><strong>Manufacturing R&amp;D, ECO Analytics &amp; FSAE (Sandvik, Belrise, Tsubaki, Team Maverick):</strong> Power BI ECO workflow dashboards, DFMA/GD&amp;T automotive CAD, conveyor site commissioning, and composite Formula SAE aerodynamics.</li>
-            <li><strong>ISO-Validated Research &amp; CAD/CFD:</strong> Corresponding author on Automated Dichroic Window (ANSYS + ISO/IEC 17025 ASTM testing + ESP-32), SolidWorks 100% Top Performer (14-sheet assembly), and Coursera-verified SimScale Centrifugal Pump CFD.</li>
-          </ul>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="assets/docs/Prathamesh_Konda_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Open Full Resume (PDF)</a>
-            <a href="https://www.linkedin.com/in/prathameshkonda" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="mailto:kondaprathamesh@gmail.com" class="btn btn-outline">Email Me</a>
-          </div>
-        </div>
-      `;
-      modalBackdrop.classList.add('open');
-    };
-
-    window.closeModal = function () {
-      modalBackdrop.classList.remove('open');
-      modalBackdrop.setAttribute('aria-hidden', 'true');
-    };
-
-    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
-
-    const lightbox = document.getElementById('lightbox');
-    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal(); lightbox.classList.remove('open'); }
-    });
-
-    // Theme toggle
-    const html = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', savedTheme);
-    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-    themeToggle.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-
-    // Mobile Menu
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-    mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
-
-    // Category Filters
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('.project-card').forEach((c) => {
-          c.classList.toggle('hidden', filter !== 'all' && c.dataset.category !== filter);
-        });
-      });
-    });
-
-    // Copy Email
-    const toast = document.getElementById('toast');
-    document.getElementById('copyEmailBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText('kondaprathamesh@gmail.com');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Route Standalone Project Window (?project=...)
-    const params = new URLSearchParams(window.location.search);
-    const projectParam = params.get('project');
-    if (projectParam && PROJECTS[projectParam]) {
-      document.getElementById('mainPortfolio').style.display = 'none';
-      document.getElementById('mainNavLinks').style.display = 'none';
-      const standalone = document.getElementById('standaloneDossier');
-      const container = document.getElementById('standaloneContent');
-      standalone.classList.add('active');
-      container.innerHTML = renderDossier(projectParam, true);
-      document.title = `${PROJECTS[projectParam].title} | Prathamesh Konda`;
-      wireTabsAndZoom(container);
-    }
-  </script>
+<script>
+const RES='assets/docs/Prathamesh_Konda_Resume.pdf', LI='https://www.linkedin.com/in/prathameshkonda';
+const JOBS=[
+{d:'Nov 2026 – Present',o:'PTC',l:'Pune',t:'Product Analyst (PLM & Technical Support)',now:1,u:['Technical support for PTC\'s PLM solutions, focused on <strong>Windchill Workgroup Manager (WGM)</strong> and multi-CAD/PLM environments.','Investigate customer-reported issues and guide customers and partners on configuration, integration, troubleshooting and best practices.','Manage cases against service level objectives and Quality Management Procedures; publish reusable knowledge articles and recommend product improvements with global teams.']},
+{d:'Dec 2025 – Oct 2026',o:'Dar Al-Handasah (Shair and Partners)',l:'Pune',t:'Mechanical Engineer, Building Services',u:['Designed HVAC systems for large commercial and infrastructure projects across Africa and the Middle East; psychrometric load calculations and energy validation in <strong>HAP</strong> and <strong>Trace 3D Plus</strong>.','Built 3D MEP models in <strong>Revit MEP</strong> with <strong>Navisworks</strong> clash detection (LOD compliant); AutoCAD drawings, schematics and schedules per ASHRAE.','Supported plumbing and firefighting documentation and coordinated with architectural, structural and electrical teams.'],k:'Al Maktoum International Airport (Dubai), Beach & Village Centre Phase 2 (Ajman), Sealine Waterfront (Ajman), Water Treatment Plants (Angola).'},
+{d:'Sep – Dec 2025',o:'NY Engineers (NYEI Design Services)',l:'Pune',t:'Graduate Engineer Trainee, HVAC Design',u:['ASHRAE-compliant load calculations, duct sizing and equipment selection for commercial fit-outs.','2D <strong>AutoCAD MEP</strong> layouts, schematics, design reports and equipment schedules.'],k:'Dunkin\' Donuts and quick-service restaurant fit-outs: complete HVAC packages.'},
+{d:'Jul – Aug 2025',o:'Tsubaki Conveyor Systems India',l:'Pune',t:'Graduate Engineer Trainee, Mechanical Systems',u:['Supervised erection and commissioning of industrial conveyors at customer sites.','Resolved on-site mechanical issues and prepared handover documentation.']},
+{d:'Feb – Apr 2024',o:'Belrise Industries',l:'Pune',t:'Student Intern, R&D / Product Design',u:['Created and reviewed CAD models and drawings for automotive structural components.','Applied <strong>DFMA, GD&T</strong> and feasibility reviews from concept to prototype.']},
+{d:'Dec 2023 – Feb 2024',o:'Sandvik Coromant',l:'Pune',t:'Student Intern, Engineering Change Management',u:['Processed <strong>ECOs</strong> and documentation updates in a global PLM environment.','Built <strong>Power BI dashboards</strong> for ECO workflow bottlenecks and proposed a phased automation roadmap.']},
+{d:'Dec 2021 – Dec 2022',o:'Team Maverick (Formula Student)',l:'Pune',t:'Technical Team Member, Aerodynamics & Composites',u:['Designed aerodynamic bodywork for drag reduction and downforce.','Manufactured bodywork in composites under competition constraints.']}];
+const EDU=[
+{d:'2021 – 2025',o:'Savitribai Phule Pune University',l:'PVG\'s COET, Pune',t:'B.E. Mechanical Engineering (Honours in Robotics & Automation)',u:['CGPA <strong>7.16 / 10</strong>.','B.E. capstone: corresponding author on <em>Design and Development of an Automated Dichroic Window System Using FDM 3D Printing and IoT Control</em>.']},
+{d:'2014 – 2021',o:'Maharashtra State Board',l:'Pune',t:'SSC (2019) and HSC (2021)',u:['Science, mathematics and technical coursework.']}];
+const SK=[['PLM & support','Windchill Workgroup Manager, CAD–PLM integration, ECO management, case management (SLOs, QMPs), knowledge articles'],
+['CAD & modelling','SolidWorks, PTC Creo, CATIA V5, Siemens NX, Fusion 360, AutoCAD / AutoCAD MEP, Revit MEP, multi-sheet drawings and BOMs'],
+['Simulation','ANSYS (static structural, thermal, explicit), ANSYS Fluent, SimScale, MRF zones, simulation-to-lab correlation'],
+['Design & prototyping','DFMA, GD&T, tolerance analysis, FDM and 4D sandwich printing, composites, ASTM D638 / D790 testing, site commissioning'],
+['HVAC / MEP & BIM','HVAC design, psychrometric loads, HAP, Trace 3D Plus, Navisworks clash detection, ASHRAE, duct sizing'],
+['Analytics & IoT','Power BI, ESP-32, Arduino IDE, sustainable engineering, embodied carbon (CO₂e) assessment']];
+const P={
+capstone:{c:'research',big:'84.3 MPa',bs:'PLA flexural peak (ANSYS)',tag:'B.E. capstone, Jul 2024 – Jun 2025',title:'Automated Dichroic Window System & FDM Process Optimisation',short:'An adaptive smart window using 4D sandwich printing with fabric embedding and ESP-32 IoT control. PLA, ABS and 1 wt% MWCNT-ABS compared through ANSYS Explicit Dynamics and 24 ISO/IEC 17025 ASTM lab specimens.',tags:['SolidWorks','ANSYS','ASTM D638 / D790','ESP-32'],
+sub:'Co-authored with Ayush R. Patil and Aditya M. Kulkarni at PVG\'s COET, Pune. I was the corresponding author.',
+kpis:[['+40.5% / +67%','PLA vs ABS simulated tensile / flexural'],['44% influence','Layer height (0.1 mm = +43.9%)'],['0.45x – 0.60x','FEA-to-FDM correction factors'],['180 ± 30 ms','ESP-32 response, 98% success']],
+ov:['<strong>Iterative CAD and 4D sandwich printing:</strong> three SolidWorks iterations (516.39 × 20 × 10 mm) with pre-tensioned fabric embedded at 50% print height for repeatable curvature (±3% over 100 cycles).','<strong>ANSYS Explicit Dynamics:</strong> ASTM D638 Type IV tensile (PLA 58.6 vs ABS 41.7 MPa) and D790 flexural (PLA 84.3 vs ABS 50.5 MPa), about 15,000 tetrahedral elements.','<strong>ISO/IEC 17025 testing:</strong> 6 tensile and 18 flexural 1% MWCNT-ABS specimens on an Instron 5969 at Dutech Laboratory India, quantifying the 45–55% FDM knock-down.','<strong>IoT and sustainability:</strong> 500 mm travel, ±2 mm repeatability, under 0.21 mm deformation, and about 50% lower embodied carbon with PLA (3.75 vs 7.5 kg CO₂e per unit).'],
+sp:[['PLA tensile (ANSYS D638)','58.6 MPa','Brittle fracture, strain 0.051'],['ABS tensile (ANSYS D638)','41.7 MPa','Ductile necking, strain 0.078'],['1% MWCNT-ABS tensile (lab)','20.49 ± 0.82 MPa','CV 4.0%, 45.6% of bulk ABS'],['PLA flexural (ANSYS D790)','84.3 MPa','Frame deflection under 0.21 mm'],['1% MWCNT-ABS flexural (lab)','41.35 MPa avg (49.92 max)','0.1 mm = 44.41 vs 0.3 mm = 30.86 MPa'],['Infill optimum (DOE)','60% (45.68 MPa)','+1.7% to 90%, saves about 33% print time']],
+g:[],ln:[['Open research manuscript (PDF)','assets/docs/Research_Paper.pdf',1]]},
+mep:{c:'mep',big:'DWC',bs:'Al Maktoum International Airport',tag:'Building services & BIM, Dar Al-Handasah and NY Engineers',title:'Large-Scale HVAC / MEP Design & BIM Coordination',short:'ASHRAE-compliant load calculations (HAP, Trace 3D Plus), Revit MEP models and Navisworks clash detection across aviation, hospitality, industrial and restaurant fit-out projects.',tags:['Revit MEP','Navisworks','HAP / Trace 3D Plus','ASHRAE'],
+sub:'Commercial, aviation, hospitality and industrial MEP work across Dubai, Ajman, Angola and franchise fit-outs.',
+kpis:[['DWC Airport','Al Maktoum International, Dubai'],['Middle East & Africa','Dubai, Ajman, Angola'],['Revit + Navisworks','3D BIM and clash detection'],['ASHRAE','HAP and Trace 3D Plus loads']],
+ov:['<strong>Al Maktoum International Airport (DWC), Dubai:</strong> HVAC and MEP design with ASHRAE compliance and cross-discipline LOD coordination.','<strong>Beach & Village Centre Phase 2 and Sealine, Ajman:</strong> multi-zone HVAC design, psychrometric load analysis and MEP coordination.','<strong>Water Treatment Plants, Angola:</strong> mechanical building-services design, equipment selection and schedules.','<strong>Dunkin\' Donuts and franchise fit-outs (NY Engineers):</strong> load calculations, 2D AutoCAD duct layouts, schedules and design reports.'],
+sp:[['BIM & coordination','Revit MEP, Navisworks, AutoCAD MEP','3D modelling, clash detection, LOD'],['Thermal tools','HAP, Trace 3D Plus','Psychrometrics and energy validation'],['Standards','ASHRAE and regional codes','HVAC primary; plumbing and firefighting support'],['Deliverables','Drawings, schematics, schedules','Client models are NDA-protected']],
+g:[],ln:[['Full resume (PDF)',RES,1],['LinkedIn',LI,0]]},
+piston:{c:'cad',img:'assets/piston-assembly-1.jpg',tag:'SolidWorks CAD & drafting, 100% Top Performer',title:'Oscillating Air Piston-Cylinder & 14-Sheet Drawings',short:'An 11-part parametric SolidWorks assembly with exploded BOM, imperial multi-view drawings, Details A–C, Section D-D and a Sheet 14 Center of Mass clearance check.',tags:['SolidWorks','11-part BOM','14 sheets','GD&T'],
+sub:'Parametric 3D modelling, assembly mating, Center of Mass verification and manufacturing drawings.',
+kpis:[['11 parts','Parametric BOM and exploded view'],['14 sheets','Orthographics, Details A–C, Section D-D'],['0.070" / 0.050"','Verified assembly clearances'],['7° tilt','Sheet 14 cylinder arrangement']],
+ov:['<strong>11-component mechanism:</strong> base, connecting bolt, shaft wheel, small bar, big bar, cylinder, main body, holder, piston, fly wheel and bolt.','<strong>14-sheet package:</strong> Sheets 1–2 show the shaded assembly, exploded balloons and BOM; Sheets 3–13 detail each part in imperial units.','<strong>Mass and clearance validation:</strong> Sheet 14 sets the coordinate system, 7° cylinder tilt and the 0.070" and 0.050" clearances.'],
+sp:[['CAD platform','SolidWorks (CSWA-equivalent)','Native .SLDPRT and .SLDASM'],['Drawings','14 sheets, imperial','Details A–C, Section D-D'],['Verification','Center of Mass study','7° tilt, 0.070" and 0.050" clearances'],['Credential','Internshala SolidWorks','100% Top Performer']],
+g:[['assets/piston-assembly-1.jpg','Isometric shaded assembly'],['assets/piston-assembly-2.jpg','Alternate isometric: flywheel, linkage, chamfered base']],
+ln:[['Download native CAD (.zip)','assets/cad/Air-Piston-Cylinder_CAD.zip',1,1],['14-sheet drawings (PDF)','assets/docs/SolidWorks_Project_Drawings.pdf',0]]},
+pump:{c:'cfd',img:'assets/pump-mesh.jpg',tag:'CFD, SimScale',title:'Incompressible CFD of a Centrifugal Pump',short:'Steady-state 3D water flow in SimScale: internal flow, pressure distribution and velocity profiles with an MRF rotating impeller zone and boundary-layer inflation.',tags:['SimScale','MRF zone','Meshing','Coursera verified'],
+sub:'Multiple Reference Frame (MRF) impeller zone with wall boundary-layer meshing.',
+kpis:[['MRF zone','Rotating impeller domain'],['56 wall faces','Volute and pipe no-slip walls'],['Mesh 3 + clip','Inflation with local refinement'],['Public project','Open in SimScale Workbench']],
+ov:['<strong>Physics and boundaries:</strong> steady incompressible water flow with Velocity Inlet 1, Pressure Outlet 2 and 56 wall faces.','<strong>MRF impeller:</strong> rotation modelled through an MRF zone to study flow, pressure and velocity.','<strong>Mesh quality:</strong> Mesh 3 combines boundary-layer inflation with local refinement around the impeller, checked in Mesh Clip 1.'],
+sp:[['Platform','SimScale Workbench','Public project'],['Analysis','Water, incompressible','Steady state, MRF zone'],['Boundaries','Velocity Inlet 1 / Pressure Outlet 2','56 no-slip wall faces'],['Certificate','Coursera Project Network','28 Aug 2024, instructor Jousef Murad']],
+g:[['assets/pump-mesh.jpg','Volumetric mesh (Mesh 3), Mesh Clip 1'],['assets/pump-setup.jpg','Workbench setup tree with MRF zone'],['assets/pump-geometry.jpg','Boundary condition assignments']],
+ln:[['Open SimScale project','https://www.simscale.com/workbench/?pid=1527051713823831085',1],['Verify certificate','https://coursera.org/verify/X23AMEI9P8RY',0],['Certificate PDF','assets/docs/Coursera_Centrifugal_Pump_Certificate.pdf',0]]},
+fsae:{c:'cad',big:'13 mo',bs:'Full Formula SAE cycle',tag:'Formula Student, Team Maverick, Dec 2021 – Dec 2022',title:'Formula SAE Aerodynamic Bodywork & Composite Fabrication',short:'Lightweight aerodynamic bodywork for a Formula Student car, aimed at drag reduction and downforce, then fabricated in composites under competition timelines.',tags:['Formula SAE','Aerodynamics','Composites','DFMA'],
+sub:'Technical team member designing bodywork and building it by hand.',
+kpis:[['Aero design','Drag reduction and downforce'],['Composites','Lightweight fabrication'],['13 months','Full design-build cycle'],['Cross-team','Chassis and packaging fit']],
+ov:['<strong>Bodywork design:</strong> fluid dynamics principles and 3D surfacing to shape bodywork for lower drag and better downforce balance.','<strong>Composite manufacturing:</strong> CAD geometry turned into physical panels through composite layup and rapid fabrication.','<strong>Integration:</strong> worked with chassis, powertrain and packaging sub-teams to meet competition rules, weight targets and deadlines.'],
+sp:[['Team','Team Maverick (Formula Student)','Pune, India'],['Role','Technical team member','Dec 2021 – Dec 2022'],['Focus','Aerodynamics','Drag, downforce, chassis fitment'],['Fabrication','Composite materials','Lightweight bodywork']],
+g:[],ln:[['Full resume (PDF)',RES,1],['LinkedIn',LI,0]]}};
+const $=s=>document.querySelector(s);
+const tl=(a,el)=>{el.innerHTML=a.map(j=>`<div class="job${j.now?' now':''}"><div class="job-l"><div class="d mono">${j.d}</div><b>${j.o}</b><span>${j.l}</span></div><div class="job-r"><h3>${j.t}</h3><ul>${j.u.map(x=>`<li>${x}</li>`).join('')}</ul>${j.k?`<div class="k"><b>Projects:</b> ${j.k}</div>`:''}</div></div>`).join('')};
+tl(JOBS,$('#jobs'));tl(EDU,$('#edu'));
+$('#sk').innerHTML=SK.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+$('#plist').innerHTML=Object.entries(P).map(([id,p])=>`<article class="proj" data-c="${p.c}"><div class="pv" onclick="openP('${id}')">${p.img?`<img src="${p.img}" alt="${p.title}">`:`<div class="big">${p.big}<small>${p.bs}</small></div>`}</div><div><h3>${p.title}</h3><div class="meta">${p.tag}</div><p>${p.short}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="pb"><button class="btn" onclick="openP('${id}')">Quick view</button><a class="btn p" href="?project=${id}" target="_blank" rel="noopener">Open in new window</a></div></div></article>`).join('');
+function dossier(id,solo){const p=P[id];const ctl=solo?`<a class="btn" href="index.html">Back to portfolio</a>`:`<a class="btn p" href="?project=${id}" target="_blank" rel="noopener">New window</a><button class="btn" onclick="closeM()">Close</button>`;
+return `<div class="dtop"><span>${p.tag}</span><div class="pb">${ctl}</div></div><div class="dbody"><h2>${p.title}</h2><p class="dsub">${p.sub}</p><div class="kpis">${p.kpis.map(k=>`<div><b class="mono">${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div><div class="tabs"><button class="on" data-t="o">Overview</button><button data-t="s">Specifications</button>${p.g.length?`<button data-t="g">Gallery (${p.g.length})</button>`:''}<button data-t="f">Files &amp; links</button></div><div class="pane on" data-p="o"><ul>${p.ov.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="pane" data-p="s"><table><thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead><tbody>${p.sp.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>${p.g.length?`<div class="pane" data-p="g"><div class="gal">${p.g.map(g=>`<div><img src="${g[0]}" alt="${g[1]}" data-z><small>${g[1]}</small></div>`).join('')}</div></div>`:''}<div class="pane" data-p="f"><div class="pb">${p.ln.map(l=>`<a class="btn${l[2]?' p':''}" href="${l[1]}" target="_blank" rel="noopener"${l[3]?' download':''}>${l[0]}</a>`).join('')}</div></div></div>`}
+function wire(box){const b=box.querySelectorAll('.tabs button'),n=box.querySelectorAll('.pane');b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.remove('on'));n.forEach(y=>y.classList.remove('on'));x.classList.add('on');box.querySelector(`.pane[data-p="${x.dataset.t}"]`).classList.add('on')});box.querySelectorAll('[data-z]').forEach(i=>i.onclick=()=>{$('#lbi').src=i.src;$('#lb').classList.add('open')})}
+const bd=$('#bd'),md=$('#modal');
+function openP(id){md.innerHTML=dossier(id,false);wire(md);bd.classList.add('open')}
+function openSummary(){md.innerHTML=`<div class="dtop"><span>Two-minute summary</span><button class="btn" onclick="closeM()">Close</button></div><div class="dbody"><h2>Prathamesh Konda at a glance</h2><p class="dsub">Product Analyst at PTC (Windchill WGM, CAD/PLM). B.E. Mechanical Engineering, Honours in Robotics &amp; Automation, SPPU, CGPA 7.16.</p><div class="pane on"><ul><li><strong>Enterprise CAD/PLM support (PTC, Nov 2026 – present):</strong> Windchill WGM support, CAD–PLM troubleshooting, SLO/QMP case management and knowledge articles.</li><li><strong>Building services and BIM (Dar, NY Engineers):</strong> HVAC/MEP design, HAP and Trace 3D Plus loads, Revit MEP and Navisworks on Al Maktoum International Airport, Ajman developments and Angola water plants.</li><li><strong>R&amp;D, ECO analytics, FSAE:</strong> Power BI ECO dashboards at Sandvik, DFMA/GD&amp;T at Belrise, conveyor commissioning at Tsubaki, composite aero at Team Maverick.</li><li><strong>Research, CAD and CFD:</strong> dichroic window capstone with ANSYS and ISO/IEC 17025 testing, a 14-sheet SolidWorks package, and a SimScale pump CFD.</li></ul></div><div class="pb" style="margin-top:20px"><a class="btn p" href="${RES}" target="_blank" rel="noopener">Open resume</a><a class="btn" href="${LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="mailto:kondaprathamesh@gmail.com">Email</a></div></div>`;bd.classList.add('open')}
+function closeM(){bd.classList.remove('open')}
+bd.onclick=e=>{if(e.target===bd)closeM()};$('#lb').onclick=()=>$('#lb').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$('#lb').classList.remove('open')}});
+$('#filters').onclick=e=>{const b=e.target.closest('.fb');if(!b)return;document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.proj').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f))};
+const root=document.documentElement,tb=$('#theme');let th='light';try{th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+const setT=t=>{root.dataset.theme=t;tb.textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('theme',t)}catch(e){}};setT(th);
+tb.onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
+$('#menuBtn').onclick=()=>$('#mm').classList.toggle('open');
+document.querySelectorAll('#mm a').forEach(a=>a.onclick=()=>$('#mm').classList.remove('open'));
+$('#copy').onclick=()=>{try{navigator.clipboard.writeText('kondaprathamesh@gmail.com')}catch(e){}$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2000)};
+$('#yr').textContent=new Date().getFullYear();
+const q=new URLSearchParams(location.search).get('project');
+if(q&&P[q]){$('#site').style.display='none';$('#links').style.display='none';$('#solo').classList.add('on');$('#soloBox').innerHTML=dossier(q,true);wire($('#soloBox'));document.title=P[q].title+' | Prathamesh Konda'}
+</script>
 </body>
 </html>
